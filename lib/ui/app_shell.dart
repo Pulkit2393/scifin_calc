@@ -61,9 +61,7 @@ class _SciFinShellState extends State<SciFinShell> {
   double? _lastValue;
   ComplexNumber? _lastComplex;
   double _ans = 0;
-  final Map<String, double> _memory = {
-    'M1': 0, 'M2': 0, 'M3': 0, 'M4': 0,
-  };
+  final Map<String, double> _memory = {'M1': 0, 'M2': 0, 'M3': 0, 'M4': 0};
   String _activeMemory = 'M1';
 
   bool _shift = false;
@@ -82,8 +80,14 @@ class _SciFinShellState extends State<SciFinShell> {
 
   // Matrix mode state.
   final Map<String, Matrix> _matrices = {
-    'MatA': Matrix.fromRows([[1, 2], [3, 4]]),
-    'MatB': Matrix.fromRows([[5, 6], [7, 8]]),
+    'MatA': Matrix.fromRows([
+      [1, 2],
+      [3, 4],
+    ]),
+    'MatB': Matrix.fromRows([
+      [5, 6],
+      [7, 8],
+    ]),
     'MatC': Matrix.identity(2),
     'MatD': Matrix.identity(2),
   };
@@ -100,10 +104,8 @@ class _SciFinShellState extends State<SciFinShell> {
   String? _eqResultText;
 
   // Graph mode state.
-  final TextEditingController _fCtrl =
-      TextEditingController(text: '6 - x');
-  final TextEditingController _gCtrl =
-      TextEditingController(text: '36 / x');
+  final TextEditingController _fCtrl = TextEditingController(text: '6 - x');
+  final TextEditingController _gCtrl = TextEditingController(text: '36 / x');
   final TextEditingController _hCtrl = TextEditingController();
   bool _graphDrawn = false;
   int _graphResetToken = 0;
@@ -165,8 +167,9 @@ class _SciFinShellState extends State<SciFinShell> {
     _storage.settings['thousands'] = _thousands;
     _storage.settings['haptics'] = _haptics;
     _storage.settings['currencyCode'] = _currencyCode;
-    _storage.settings['groupingMode'] =
-        _grouping == GroupingMode.southAsian ? 'southAsian' : 'international';
+    _storage.settings['groupingMode'] = _grouping == GroupingMode.southAsian
+        ? 'southAsian'
+        : 'international';
     await _storage.saveSettings();
   }
 
@@ -197,7 +200,8 @@ class _SciFinShellState extends State<SciFinShell> {
   void _pressShift() {
     _tap();
     final now = DateTime.now();
-    final doubleTap = _lastShiftPress != null &&
+    final doubleTap =
+        _lastShiftPress != null &&
         now.difference(_lastShiftPress!).inMilliseconds < 350;
     setState(() {
       if (doubleTap && _shift) {
@@ -274,39 +278,39 @@ class _SciFinShellState extends State<SciFinShell> {
     // event stops the engine from delivering the character to the
     // focused text field. Cmd/Ctrl+digit above stay attached always.
     final attachKeypadKeys = _mode != AppMode.finance && !_editableFocused;
-    void insert(String text) =>
-        _guardedExpression(() => _onKeyText(text));
+    void insert(String text) => _guardedExpression(() => _onKeyText(text));
     if (attachKeypadKeys) {
-    map[const SingleActivator(LogicalKeyboardKey.digit0)] = () => insert('0');
-    map[const SingleActivator(LogicalKeyboardKey.digit1)] = () => insert('1');
-    map[const SingleActivator(LogicalKeyboardKey.digit2)] = () => insert('2');
-    map[const SingleActivator(LogicalKeyboardKey.digit3)] = () => insert('3');
-    map[const SingleActivator(LogicalKeyboardKey.digit4)] = () => insert('4');
-    map[const SingleActivator(LogicalKeyboardKey.digit5)] = () => insert('5');
-    map[const SingleActivator(LogicalKeyboardKey.digit6)] = () => insert('6');
-    map[const SingleActivator(LogicalKeyboardKey.digit7)] = () => insert('7');
-    map[const SingleActivator(LogicalKeyboardKey.digit8)] = () => insert('8');
-    map[const SingleActivator(LogicalKeyboardKey.digit9)] = () => insert('9');
-    map[const SingleActivator(LogicalKeyboardKey.period)] = () => insert('.');
-    map[const SingleActivator(LogicalKeyboardKey.comma)] = () => insert(',');
-    map[const SingleActivator(LogicalKeyboardKey.minus)] = () => insert('-');
-    map[const SingleActivator(LogicalKeyboardKey.equal)] = () => insert('=');
-    map[const SingleActivator(LogicalKeyboardKey.slash)] = () => insert('/');
-    map[const SingleActivator(LogicalKeyboardKey.asterisk)] = () => insert('*');
-    map[const SingleActivator(LogicalKeyboardKey.enter)] =
-        () => _guardedExpression(_onEquals);
-    map[const SingleActivator(LogicalKeyboardKey.numpadEnter)] =
-        () => _guardedExpression(_onEquals);
-    map[const SingleActivator(LogicalKeyboardKey.backspace)] =
-        () => _guardedExpression(_onDel);
-    map[const SingleActivator(LogicalKeyboardKey.arrowLeft)] =
-        () => _guardedExpression(() => _moveCursor(-1));
-    map[const SingleActivator(LogicalKeyboardKey.arrowRight)] =
-        () => _guardedExpression(() => _moveCursor(1));
-    map[const SingleActivator(LogicalKeyboardKey.arrowUp)] =
-        () => _guardedExpression(() => _dpad('up'));
-    map[const SingleActivator(LogicalKeyboardKey.arrowDown)] =
-        () => _guardedExpression(() => _dpad('down'));
+      map[const SingleActivator(LogicalKeyboardKey.digit0)] = () => insert('0');
+      map[const SingleActivator(LogicalKeyboardKey.digit1)] = () => insert('1');
+      map[const SingleActivator(LogicalKeyboardKey.digit2)] = () => insert('2');
+      map[const SingleActivator(LogicalKeyboardKey.digit3)] = () => insert('3');
+      map[const SingleActivator(LogicalKeyboardKey.digit4)] = () => insert('4');
+      map[const SingleActivator(LogicalKeyboardKey.digit5)] = () => insert('5');
+      map[const SingleActivator(LogicalKeyboardKey.digit6)] = () => insert('6');
+      map[const SingleActivator(LogicalKeyboardKey.digit7)] = () => insert('7');
+      map[const SingleActivator(LogicalKeyboardKey.digit8)] = () => insert('8');
+      map[const SingleActivator(LogicalKeyboardKey.digit9)] = () => insert('9');
+      map[const SingleActivator(LogicalKeyboardKey.period)] = () => insert('.');
+      map[const SingleActivator(LogicalKeyboardKey.comma)] = () => insert(',');
+      map[const SingleActivator(LogicalKeyboardKey.minus)] = () => insert('-');
+      map[const SingleActivator(LogicalKeyboardKey.equal)] = () => insert('=');
+      map[const SingleActivator(LogicalKeyboardKey.slash)] = () => insert('/');
+      map[const SingleActivator(LogicalKeyboardKey.asterisk)] = () =>
+          insert('*');
+      map[const SingleActivator(LogicalKeyboardKey.enter)] = () =>
+          _guardedExpression(_onEquals);
+      map[const SingleActivator(LogicalKeyboardKey.numpadEnter)] = () =>
+          _guardedExpression(_onEquals);
+      map[const SingleActivator(LogicalKeyboardKey.backspace)] = () =>
+          _guardedExpression(_onDel);
+      map[const SingleActivator(LogicalKeyboardKey.arrowLeft)] = () =>
+          _guardedExpression(() => _moveCursor(-1));
+      map[const SingleActivator(LogicalKeyboardKey.arrowRight)] = () =>
+          _guardedExpression(() => _moveCursor(1));
+      map[const SingleActivator(LogicalKeyboardKey.arrowUp)] = () =>
+          _guardedExpression(() => _dpad('up'));
+      map[const SingleActivator(LogicalKeyboardKey.arrowDown)] = () =>
+          _guardedExpression(() => _dpad('down'));
     }
     if (!_editableFocused) {
       map[const SingleActivator(LogicalKeyboardKey.escape)] = _onEscape;
@@ -334,45 +338,47 @@ class _SciFinShellState extends State<SciFinShell> {
           canPop: _mode == AppMode.scientific,
           onPopInvokedWithResult: _handleSystemBack,
           child: Scaffold(
-          key: _scaffoldKey,
-          appBar: _buildStatusBar(context),
-          drawer: _buildDrawer(context),
-          body: LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth >= 760) {
-                if (_mode == AppMode.finance) {
+            key: _scaffoldKey,
+            appBar: _buildStatusBar(context),
+            drawer: _buildDrawer(context),
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth >= 760) {
+                  if (_mode == AppMode.finance) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(width: 390, child: _buildFinancePanel()),
+                        const VerticalDivider(width: 1),
+                        Expanded(
+                          child: FinanceDashboard(
+                            key: ValueKey(_finSnapshotVersion),
+                            snapshot:
+                                _finSnapshot ??
+                                const FinanceSnapshot(
+                                  resultLines: [
+                                    'Run a calculation to see analytics.',
+                                  ],
+                                ),
+                            chartHeight: 240,
+                          ),
+                        ),
+                      ],
+                    );
+                  }
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(width: 390, child: _buildFinancePanel()),
+                      SizedBox(width: 420, child: _buildLeftPane(context)),
                       const VerticalDivider(width: 1),
-                      Expanded(
-                        child: FinanceDashboard(
-                          key: ValueKey(_finSnapshotVersion),
-                          snapshot: _finSnapshot ??
-                              const FinanceSnapshot(
-                                  resultLines: [
-                                    'Run a calculation to see analytics.',
-                                  ]),
-                          chartHeight: 240,
-                        ),
-                      ),
+                      Expanded(child: _buildRightPane(context)),
                     ],
                   );
                 }
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(width: 420, child: _buildLeftPane(context)),
-                    const VerticalDivider(width: 1),
-                    Expanded(child: _buildRightPane(context)),
-                  ],
-                );
-              }
-              return _buildLeftPane(context);
-            },
+                return _buildLeftPane(context);
+              },
+            ),
           ),
-        ),
         ),
       ),
     );
@@ -412,9 +418,13 @@ class _SciFinShellState extends State<SciFinShell> {
                 color: theme.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(_angle.label,
-                  style: const TextStyle(
-                      fontSize: 13, fontWeight: FontWeight.w700)),
+              child: Text(
+                _angle.label,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 8),
@@ -423,15 +433,21 @@ class _SciFinShellState extends State<SciFinShell> {
               borderRadius: BorderRadius.circular(12),
               onTap: () => setState(() => _complexPolar = !_complexPolar),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(_complexPolar ? 'POL' : 'REC',
-                    style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w700)),
+                child: Text(
+                  _complexPolar ? 'POL' : 'REC',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           if (_mode == AppMode.baseIn)
@@ -439,15 +455,21 @@ class _SciFinShellState extends State<SciFinShell> {
               borderRadius: BorderRadius.circular(12),
               onTap: () => setState(() => _radix = _radix.next()),
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.secondaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(_radix.label,
-                    style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w700)),
+                child: Text(
+                  _radix.label,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
           if (_shift || _shiftLocked)
@@ -458,11 +480,14 @@ class _SciFinShellState extends State<SciFinShell> {
                 color: kShiftGold,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(_shiftLocked ? 'SHIFT LOCK' : 'SHIFT',
-                  style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      color: Colors.black)),
+              child: Text(
+                _shiftLocked ? 'SHIFT LOCK' : 'SHIFT',
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.black,
+                ),
+              ),
             ),
           const Spacer(),
           Flexible(
@@ -470,19 +495,21 @@ class _SciFinShellState extends State<SciFinShell> {
               borderRadius: BorderRadius.circular(12),
               onTap: _openModeDialog,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: kModeBlue,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text('MODE',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: Colors.white)),
+                child: const Text(
+                  'MODE',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ),
@@ -492,8 +519,7 @@ class _SciFinShellState extends State<SciFinShell> {
               borderRadius: BorderRadius.circular(12),
               onTap: _openModeDialog,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(12),
@@ -502,11 +528,15 @@ class _SciFinShellState extends State<SciFinShell> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Flexible(
-                      child: Text(_mode.badge,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 12, fontWeight: FontWeight.w800)),
+                      child: Text(
+                        _mode.badge,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                     ),
                     const Icon(Icons.arrow_drop_down, size: 16),
                   ],
@@ -521,14 +551,13 @@ class _SciFinShellState extends State<SciFinShell> {
 
   Widget _buildDrawer(BuildContext context) {
     Widget item(IconData icon, String title, Widget page) => ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          onTap: () {
-            Navigator.pop(context);
-            Navigator.push(
-                context, MaterialPageRoute(builder: (_) => page));
-          },
-        );
+      leading: Icon(icon),
+      title: Text(title),
+      onTap: () {
+        Navigator.pop(context);
+        Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+      },
+    );
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
@@ -536,8 +565,10 @@ class _SciFinShellState extends State<SciFinShell> {
           const DrawerHeader(
             child: Align(
               alignment: Alignment.bottomLeft,
-              child: Text('SciFin Calc',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+              child: Text(
+                'SciFin Calc',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+              ),
             ),
           ),
           ListTile(
@@ -603,11 +634,7 @@ class _SciFinShellState extends State<SciFinShell> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _buildDisplay(context),
-        Expanded(
-          child: SingleChildScrollView(
-            child: _buildModeBody(context),
-          ),
-        ),
+        Expanded(child: SingleChildScrollView(child: _buildModeBody(context))),
       ],
     );
   }
@@ -629,19 +656,19 @@ class _SciFinShellState extends State<SciFinShell> {
       AppMode.complex => _buildScientificKeypad(context),
       AppMode.baseIn => _buildBaseKeypad(context),
       AppMode.matrix => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildScientificKeypad(context),
-            _buildMatrixEditor(context),
-          ],
-        ),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildScientificKeypad(context),
+          _buildMatrixEditor(context),
+        ],
+      ),
       AppMode.equation => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _buildEquationEditor(context),
-            _buildScientificKeypad(context),
-          ],
-        ),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildEquationEditor(context),
+          _buildScientificKeypad(context),
+        ],
+      ),
       AppMode.graph => _buildGraphSetup(context),
       AppMode.finance => const SizedBox.shrink(),
     };
@@ -704,7 +731,8 @@ class _SciFinShellState extends State<SciFinShell> {
     final cursorExpr = _cursor >= 0 && _cursor <= _expr.length
         ? '${_expr.substring(0, _cursor)}│${_expr.substring(_cursor)}'
         : _expr;
-    final showChips = _lastValue != null &&
+    final showChips =
+        _lastValue != null &&
         (_mode == AppMode.scientific ||
             _mode == AppMode.basic ||
             _mode == AppMode.complex ||
@@ -725,16 +753,19 @@ class _SciFinShellState extends State<SciFinShell> {
             ),
             const SizedBox(height: 2),
             if (_errorText != null)
-              Text(_errorText!,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                      color: theme.colorScheme.error, fontSize: 15))
+              Text(
+                _errorText!,
+                textAlign: TextAlign.right,
+                style: TextStyle(color: theme.colorScheme.error, fontSize: 15),
+              )
             else if (_resultText != null)
               SelectableText(
                 '= $_resultText',
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                    fontSize: 24, fontWeight: FontWeight.w700),
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             if (showChips) _buildSendToChips(context),
           ],
@@ -746,9 +777,9 @@ class _SciFinShellState extends State<SciFinShell> {
   Widget _buildSendToChips(BuildContext context) {
     final v = _lastValue!;
     Widget chip(String label, VoidCallback onTap) => Padding(
-          padding: const EdgeInsets.only(left: 6),
-          child: ActionChip(label: Text(label), onPressed: onTap),
-        );
+      padding: const EdgeInsets.only(left: 6),
+      child: ActionChip(label: Text(label), onPressed: onTap),
+    );
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Wrap(
@@ -787,29 +818,30 @@ class _SciFinShellState extends State<SciFinShell> {
     );
   }
 
-  String _numText(double v) =>
-      v == v.truncateToDouble() && v.abs() < 1e15
-          ? v.toInt().toString()
-          : v.toString();
+  String _numText(double v) => v == v.truncateToDouble() && v.abs() < 1e15
+      ? v.toInt().toString()
+      : v.toString();
 
   // -------------------------------------------------------------------------
   // Keypad construction (§2.1–§2.2). Handlers resolve SHIFT legends.
   // -------------------------------------------------------------------------
 
-  Widget _k(String id, String label,
-          {String? shift,
-          CalcKeyKind kind = CalcKeyKind.normal,
-          bool enabled = true,
-          bool shiftedOverride = false}) =>
-      CalcKeyButton(
-        label: label,
-        shiftLabel: shift,
-        shifted: _shift || shiftedOverride,
-        locked: _shiftLocked,
-        kind: kind,
-        enabled: enabled,
-        onPressed: () => _onKey(id),
-      );
+  Widget _k(
+    String id,
+    String label, {
+    String? shift,
+    CalcKeyKind kind = CalcKeyKind.normal,
+    bool enabled = true,
+    bool shiftedOverride = false,
+  }) => CalcKeyButton(
+    label: label,
+    shiftLabel: shift,
+    shifted: _shift || shiftedOverride,
+    locked: _shiftLocked,
+    kind: kind,
+    enabled: enabled,
+    onPressed: () => _onKey(id),
+  );
 
   Widget _controlCluster(BuildContext context) {
     return Column(
@@ -866,8 +898,7 @@ class _SciFinShellState extends State<SciFinShell> {
         ]),
         keyRow([
           _k('d4', '4', shift: matrix ? 'trn' : null),
-          _k('d5', '5',
-              shift: complex ? 'rec/pol' : (matrix ? 'inv' : null)),
+          _k('d5', '5', shift: complex ? 'rec/pol' : (matrix ? 'inv' : null)),
           _k('d6', '6', shift: complex ? '∠' : (matrix ? 'det' : null)),
           _k('mul', '×', shift: complex ? 'i' : null),
           _k('div', '÷', shift: 'arg'),
@@ -875,32 +906,32 @@ class _SciFinShellState extends State<SciFinShell> {
         SizedBox(
           height: 118,
           child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              flex: 4,
-              child: Column(
-                children: [
-                  keyRow([
-                    _k('d1', '1', shift: 'nPr'),
-                    _k('d2', '2', shift: 'nCr'),
-                    _k('d3', '3', shift: 'convert'),
-                    _k('add', '+', shift: 'π'),
-                  ], height: 56),
-                  keyRow([
-                    _k('d0', '0', shift: 'const'),
-                    _k('dot', '.', shift: 'rnd'),
-                    _k('pm', '±', shift: 'x10ˣ'),
-                    _k('sub', '−', shift: 'e'),
-                  ], height: 56),
-                ],
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Column(
+                  children: [
+                    keyRow([
+                      _k('d1', '1', shift: 'nPr'),
+                      _k('d2', '2', shift: 'nCr'),
+                      _k('d3', '3', shift: 'convert'),
+                      _k('add', '+', shift: 'π'),
+                    ], height: 56),
+                    keyRow([
+                      _k('d0', '0', shift: 'const'),
+                      _k('dot', '.', shift: 'rnd'),
+                      _k('pm', '±', shift: 'x10ˣ'),
+                      _k('sub', '−', shift: 'e'),
+                    ], height: 56),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: _k('eq', '=', shift: 'ans', kind: CalcKeyKind.equals),
-            ),
-          ],
-        ),
+              Expanded(
+                child: _k('eq', '=', shift: 'ans', kind: CalcKeyKind.equals),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -936,39 +967,34 @@ class _SciFinShellState extends State<SciFinShell> {
           _k('d6', '6'),
           _k('del', 'DEL', shift: 'ok', kind: CalcKeyKind.danger),
         ]),
-        keyRow([
-          _k('d1', '1'),
-          _k('d2', '2'),
-          _k('d3', '3'),
-          _k('pm', '±'),
-        ]),
+        keyRow([_k('d1', '1'), _k('d2', '2'), _k('d3', '3'), _k('pm', '±')]),
         SizedBox(
           height: 118,
           child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              flex: 3,
-              child: Column(
-                children: [
-                  keyRow([
-                    _k('d0', '0'),
-                    _k('mul', '×'),
-                    _k('add', '+'),
-                  ], height: 56),
-                  keyRow([
-                    _k('dot', '.'),
-                    _k('div', '÷'),
-                    _k('sub', '−'),
-                  ], height: 56),
-                ],
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 3,
+                child: Column(
+                  children: [
+                    keyRow([
+                      _k('d0', '0'),
+                      _k('mul', '×'),
+                      _k('add', '+'),
+                    ], height: 56),
+                    keyRow([
+                      _k('dot', '.'),
+                      _k('div', '÷'),
+                      _k('sub', '−'),
+                    ], height: 56),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: _k('eq', '=', shift: 'ans', kind: CalcKeyKind.equals),
-            ),
-          ],
-        ),
+              Expanded(
+                child: _k('eq', '=', shift: 'ans', kind: CalcKeyKind.equals),
+              ),
+            ],
+          ),
         ),
         keyRow([
           _k('drg', 'DRG', shift: 'DRG>'),
@@ -985,10 +1011,10 @@ class _SciFinShellState extends State<SciFinShell> {
   Widget _buildBaseKeypad(BuildContext context) {
     final hex = _radix == Radix.hex;
     bool digitEnabled(int d) => switch (_radix) {
-          Radix.bin => d < 2,
-          Radix.oct => d < 8,
-          _ => true,
-        };
+      Radix.bin => d < 2,
+      Radix.oct => d < 8,
+      _ => true,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1026,32 +1052,30 @@ class _SciFinShellState extends State<SciFinShell> {
         SizedBox(
           height: 118,
           child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              flex: 4,
-              child: Column(
-                children: [
-                  keyRow([
-                    _k('d1', '1', enabled: digitEnabled(1)),
-                    _k('d2', '2', enabled: digitEnabled(2)),
-                    _k('d3', '3', enabled: digitEnabled(3)),
-                    _k('add', '+'),
-                  ], height: 56),
-                  keyRow([
-                    _k('d0', '0', enabled: digitEnabled(0)),
-                    _k('dot', '.', enabled: false),
-                    _k('pm', '±'),
-                    _k('sub', '−'),
-                  ], height: 56),
-                ],
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Column(
+                  children: [
+                    keyRow([
+                      _k('d1', '1', enabled: digitEnabled(1)),
+                      _k('d2', '2', enabled: digitEnabled(2)),
+                      _k('d3', '3', enabled: digitEnabled(3)),
+                      _k('add', '+'),
+                    ], height: 56),
+                    keyRow([
+                      _k('d0', '0', enabled: digitEnabled(0)),
+                      _k('dot', '.', enabled: false),
+                      _k('pm', '±'),
+                      _k('sub', '−'),
+                    ], height: 56),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: _k('eq', '=', kind: CalcKeyKind.equals),
-            ),
-          ],
-        ),
+              Expanded(child: _k('eq', '=', kind: CalcKeyKind.equals)),
+            ],
+          ),
         ),
         _buildBaseConversions(context),
       ],
@@ -1084,18 +1108,23 @@ class _SciFinShellState extends State<SciFinShell> {
                   child: Row(
                     children: [
                       SizedBox(
-                          width: 52,
-                          child: Text(entry.key.label,
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.w700))),
+                        width: 52,
+                        child: Text(
+                          entry.key.label,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
-                        child: SelectableText(entry.value,
-                            style: TextStyle(
-                                fontFamily: 'monospace',
-                                color: entry.key == _radix
-                                    ? theme.colorScheme.primary
-                                    : null)),
+                        child: SelectableText(
+                          entry.value,
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            color: entry.key == _radix
+                                ? theme.colorScheme.primary
+                                : null,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -1111,10 +1140,10 @@ class _SciFinShellState extends State<SciFinShell> {
   // -------------------------------------------------------------------------
 
   EvalContext get _ctx => EvalContext(
-        angleUnit: _angle,
-        ans: _ans,
-        memory: Map<String, double>.from(_memory),
-      );
+    angleUnit: _angle,
+    ans: _ans,
+    memory: Map<String, double>.from(_memory),
+  );
 
   void _insert(String text) {
     setState(() {
@@ -1126,9 +1155,7 @@ class _SciFinShellState extends State<SciFinShell> {
         _expr = text;
         _cursor = text.length;
       } else {
-        _expr = _expr.substring(0, _cursor) +
-            text +
-            _expr.substring(_cursor);
+        _expr = _expr.substring(0, _cursor) + text + _expr.substring(_cursor);
         _cursor += text.length;
       }
       _resultText = null;
@@ -1286,7 +1313,8 @@ class _SciFinShellState extends State<SciFinShell> {
           _ans = value.toDouble();
           _lastValue = value.toDouble();
           _lastComplex = null;
-          _resultText = '${_formatValue(value.toDouble())} '
+          _resultText =
+              '${_formatValue(value.toDouble())} '
               '(${BaseEngine.formatInteger(value, Radix.bin)}₂ '
               '${BaseEngine.formatInteger(value, Radix.oct)}₈ '
               '${BaseEngine.formatInteger(value, Radix.hex)}₁₆)';
@@ -1297,14 +1325,11 @@ class _SciFinShellState extends State<SciFinShell> {
       }
       if (_mode == AppMode.complex) {
         final z = ExpressionEngine.evaluateComplex(_expr, context: _ctx);
-        final text = _complexPolar
-            ? _polarText(z)
-            : z.toRectString();
+        final text = _complexPolar ? _polarText(z) : z.toRectString();
         setState(() {
           _lastComplex = z;
           _ans = z.re;
-          _lastValue =
-              z.im.abs() <= 1e-9 * (1 + z.abs) ? z.re : null;
+          _lastValue = z.im.abs() <= 1e-9 * (1 + z.abs) ? z.re : null;
           _resultText = text;
           _errorText = null;
         });
@@ -1314,7 +1339,7 @@ class _SciFinShellState extends State<SciFinShell> {
       final value = ExpressionEngine.evaluate(_expr, context: _ctx);
       final text = _fracDisplay
           ? (rationalFromDecimal(value)?.toImproperString() ??
-              _formatValue(value))
+                _formatValue(value))
           : _formatValue(value);
       setState(() {
         _ans = value;
@@ -1475,7 +1500,8 @@ class _SciFinShellState extends State<SciFinShell> {
         setState(() {
           _fracDisplay = !_fracDisplay;
           if (_fracDisplay && _lastValue != null) {
-            _resultText = rationalFromDecimal(_lastValue!)?.toImproperString() ??
+            _resultText =
+                rationalFromDecimal(_lastValue!)?.toImproperString() ??
                 _formatValue(_lastValue!);
           } else if (_lastValue != null) {
             _resultText = _formatValue(_lastValue!);
@@ -1543,9 +1569,11 @@ class _SciFinShellState extends State<SciFinShell> {
       if (id == 'd5') {
         setState(() => _complexPolar = !_complexPolar);
         if (_lastComplex != null) {
-          setState(() => _resultText = _complexPolar
-              ? _polarText(_lastComplex!)
-              : _lastComplex!.toRectString());
+          setState(
+            () => _resultText = _complexPolar
+                ? _polarText(_lastComplex!)
+                : _lastComplex!.toRectString(),
+          );
         }
         return;
       }
@@ -1570,7 +1598,7 @@ class _SciFinShellState extends State<SciFinShell> {
               if (_fracDisplay && _lastValue != null) {
                 _resultText =
                     rationalFromDecimal(_lastValue!)?.toImproperString() ??
-                        _formatValue(_lastValue!);
+                    _formatValue(_lastValue!);
               } else if (_lastValue != null) {
                 _resultText = _formatValue(_lastValue!);
               }
@@ -1701,8 +1729,7 @@ class _SciFinShellState extends State<SciFinShell> {
     setState(() {
       _memory[_activeMemory] = (_memory[_activeMemory] ?? 0) + sign * value!;
       _storage.memory[_activeMemory] = _memory[_activeMemory]!;
-      _resultText =
-          '$_activeMemory = ${_formatValue(_memory[_activeMemory]!)}';
+      _resultText = '$_activeMemory = ${_formatValue(_memory[_activeMemory]!)}';
     });
     _storage.save();
   }
@@ -1732,8 +1759,7 @@ class _SciFinShellState extends State<SciFinShell> {
   }
 
   void _openPage(Widget page) {
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => page));
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   }
 
   void _openModeDialog() {
@@ -1803,7 +1829,8 @@ class _SciFinShellState extends State<SciFinShell> {
     var from = 'm';
     var to = 'ft';
     final valueCtrl = TextEditingController(
-        text: _lastValue != null ? _numText(_lastValue!) : '');
+      text: _lastValue != null ? _numText(_lastValue!) : '',
+    );
     showDialog<void>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
@@ -1849,8 +1876,9 @@ class _SciFinShellState extends State<SciFinShell> {
                 ),
                 TextField(
                   controller: valueCtrl,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
                   decoration: const InputDecoration(labelText: 'Value'),
                 ),
               ],
@@ -1869,14 +1897,13 @@ class _SciFinShellState extends State<SciFinShell> {
                   final result = convertUnit(v, from, to);
                   Navigator.of(dialogContext).pop();
                   setState(() {
-                    _resultText =
-                        '$v $from = ${_formatValue(result)} $to';
+                    _resultText = '$v $from = ${_formatValue(result)} $to';
                     _errorText = null;
                   });
                 } catch (e) {
                   setLocal(() {});
-                  ScaffoldMessenger.of(dialogContext).showSnackBar(
-                      SnackBar(content: Text(e.toString())));
+                  ScaffoldMessenger.of(dialogContext)
+                      .showSnackBar(SnackBar(content: Text(e.toString())));
                 }
               },
               child: const Text('Convert'),
@@ -1898,7 +1925,9 @@ class _SciFinShellState extends State<SciFinShell> {
         final key = '${name}_${i}_$j';
         // putIfAbsent: never clobber an in-progress cell edit on rebuild.
         _cellCtrls.putIfAbsent(
-            key, () => TextEditingController(text: _numText(m.data[i][j])));
+          key,
+          () => TextEditingController(text: _numText(m.data[i][j])),
+        );
       }
     }
   }
@@ -1911,8 +1940,8 @@ class _SciFinShellState extends State<SciFinShell> {
           [
             for (var j = 0; j < m.cols; j++)
               double.tryParse(
-                      _cellCtrls['${_activeMatrix}_${i}_$j']?.text.trim() ??
-                          '') ??
+                    _cellCtrls['${_activeMatrix}_${i}_$j']?.text.trim() ?? '',
+                  ) ??
                   0,
           ],
       ];
@@ -1940,9 +1969,10 @@ class _SciFinShellState extends State<SciFinShell> {
       }
     }
     setState(() {
-      for (final key in _cellCtrls.keys
-          .where((k) => k.startsWith('${_activeMatrix}_'))
-          .toList()) {
+      for (final key
+          in _cellCtrls.keys
+              .where((k) => k.startsWith('${_activeMatrix}_'))
+              .toList()) {
         _cellCtrls.remove(key)?.dispose();
       }
       _matrices[_activeMatrix] = resized;
@@ -2125,38 +2155,42 @@ class _SciFinShellState extends State<SciFinShell> {
 
   Widget _matrixGrid(Matrix m) {
     Widget cell(String t, {bool header = false}) => Container(
-          width: 56,
-          margin: const EdgeInsets.all(2),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          decoration: header
-              ? null
-              : BoxDecoration(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-          child: Text(t,
-              textAlign: TextAlign.center,
-              style: header
-                  ? const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)
-                  : null),
-        );
+      width: 56,
+      margin: const EdgeInsets.all(2),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      decoration: header
+          ? null
+          : BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(8),
+            ),
+      child: Text(
+        t,
+        textAlign: TextAlign.center,
+        style: header
+            ? const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)
+            : null,
+      ),
+    );
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(children: [
-            cell('', header: true),
-            for (var j = 0; j < m.cols; j++) cell('${j + 1}', header: true),
-          ]),
+          Row(
+            children: [
+              cell('', header: true),
+              for (var j = 0; j < m.cols; j++) cell('${j + 1}', header: true),
+            ],
+          ),
           for (var i = 0; i < m.rows; i++)
-            Row(children: [
-              cell('${i + 1}', header: true),
-              for (var j = 0; j < m.cols; j++)
-                cell(_formatValue(m.data[i][j])),
-            ]),
+            Row(
+              children: [
+                cell('${i + 1}', header: true),
+                for (var j = 0; j < m.cols; j++)
+                  cell(_formatValue(m.data[i][j])),
+              ],
+            ),
         ],
       ),
     );
@@ -2169,8 +2203,10 @@ class _SciFinShellState extends State<SciFinShell> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(_matrixResultLabel ?? 'Result',
-                style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(
+              _matrixResultLabel ?? 'Result',
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 8),
             if (_matrixResult != null) _matrixGrid(_matrixResult!),
           ],
@@ -2183,8 +2219,7 @@ class _SciFinShellState extends State<SciFinShell> {
     _seedMatrixCells(_activeMatrix);
     final m = _matrices[_activeMatrix]!;
     final letter = _activeMatrix.substring(3); // A..D
-    Widget dimChips(
-            String label, int current, ValueChanged<int> onPick) =>
+    Widget dimChips(String label, int current, ValueChanged<int> onPick) =>
         Wrap(
           spacing: 4,
           runSpacing: 4,
@@ -2192,9 +2227,13 @@ class _SciFinShellState extends State<SciFinShell> {
           children: [
             Padding(
               padding: const EdgeInsets.only(right: 2),
-              child: Text('$label:',
-                  style: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w700)),
+              child: Text(
+                '$label:',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
             for (var d = 1; d <= 9; d++)
               ChoiceChip(
@@ -2205,13 +2244,14 @@ class _SciFinShellState extends State<SciFinShell> {
           ],
         );
     Widget headerCell(String text, {double w = 56}) => SizedBox(
-          width: w,
-          child: Center(
-            child: Text(text,
-                style: const TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w700)),
-          ),
-        );
+      width: w,
+      child: Center(
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
     return Card(
       margin: const EdgeInsets.fromLTRB(10, 6, 10, 8),
       child: Padding(
@@ -2230,8 +2270,10 @@ class _SciFinShellState extends State<SciFinShell> {
                     selected: _activeMatrix == name,
                     onSelected: (_) => _selectMatrix(name),
                   ),
-                Text('${m.rows}×${m.cols}',
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text(
+                  '${m.rows}×${m.cols}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -2246,32 +2288,36 @@ class _SciFinShellState extends State<SciFinShell> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(children: [
-                    headerCell(letter, w: 42),
-                    for (var j = 0; j < m.cols; j++)
-                      headerCell('${j + 1}'),
-                  ]),
+                  Row(
+                    children: [
+                      headerCell(letter, w: 42),
+                      for (var j = 0; j < m.cols; j++) headerCell('${j + 1}'),
+                    ],
+                  ),
                   for (var i = 0; i < m.rows; i++)
-                    Row(children: [
-                      headerCell('$letter${i + 1}', w: 42),
-                      for (var j = 0; j < m.cols; j++)
-                        SizedBox(
-                          width: 56,
-                          child: Padding(
-                            padding: const EdgeInsets.all(2),
-                            child: TextField(
-                              controller:
-                                  _cellCtrls['${_activeMatrix}_${i}_$j'],
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                      decimal: true, signed: true),
-                              textAlign: TextAlign.center,
-                              onChanged: (_) =>
-                                  _syncActiveMatrixFromCells(),
+                    Row(
+                      children: [
+                        headerCell('$letter${i + 1}', w: 42),
+                        for (var j = 0; j < m.cols; j++)
+                          SizedBox(
+                            width: 56,
+                            child: Padding(
+                              padding: const EdgeInsets.all(2),
+                              child: TextField(
+                                controller:
+                                    _cellCtrls['${_activeMatrix}_${i}_$j'],
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                      signed: true,
+                                    ),
+                                textAlign: TextAlign.center,
+                                onChanged: (_) => _syncActiveMatrixFromCells(),
+                              ),
                             ),
                           ),
-                        ),
-                    ]),
+                      ],
+                    ),
                 ],
               ),
             ),
@@ -2281,32 +2327,41 @@ class _SciFinShellState extends State<SciFinShell> {
               runSpacing: 6,
               children: [
                 ActionChip(
-                    label: const Text('Identity (I)'),
-                    onPressed: () => _presetMatrix('identity')),
+                  label: const Text('Identity (I)'),
+                  onPressed: () => _presetMatrix('identity'),
+                ),
                 ActionChip(
-                    label: const Text('Zero (0)'),
-                    onPressed: () => _presetMatrix('zero')),
+                  label: const Text('Zero (0)'),
+                  onPressed: () => _presetMatrix('zero'),
+                ),
                 ActionChip(
-                    label: const Text('Clear'),
-                    onPressed: () => _presetMatrix('clear')),
+                  label: const Text('Clear'),
+                  onPressed: () => _presetMatrix('clear'),
+                ),
                 ActionChip(
-                    label: const Text('det'),
-                    onPressed: () => _matrixOperator('det')),
+                  label: const Text('det'),
+                  onPressed: () => _matrixOperator('det'),
+                ),
                 ActionChip(
-                    label: const Text('inv'),
-                    onPressed: () => _matrixOperator('inv')),
+                  label: const Text('inv'),
+                  onPressed: () => _matrixOperator('inv'),
+                ),
                 ActionChip(
-                    label: const Text('trn'),
-                    onPressed: () => _matrixOperator('trn')),
+                  label: const Text('trn'),
+                  onPressed: () => _matrixOperator('trn'),
+                ),
                 ActionChip(
-                    label: const Text('MatA + MatB'),
-                    onPressed: () => _matrixBinary('add')),
+                  label: const Text('MatA + MatB'),
+                  onPressed: () => _matrixBinary('add'),
+                ),
                 ActionChip(
-                    label: const Text('MatA × MatB'),
-                    onPressed: () => _matrixBinary('mul')),
+                  label: const Text('MatA × MatB'),
+                  onPressed: () => _matrixBinary('mul'),
+                ),
                 ActionChip(
-                    label: const Text('rref(MatA)'),
-                    onPressed: () => _matrixBinary('rref')),
+                  label: const Text('rref(MatA)'),
+                  onPressed: () => _matrixBinary('rref'),
+                ),
               ],
             ),
             if (_matrixResult != null) ...[
@@ -2334,8 +2389,9 @@ class _SciFinShellState extends State<SciFinShell> {
         for (var j = 0; j <= n; j++) {
           final isRhs = j == n;
           final isDiag = j == i;
-          _eqCtrls.add(TextEditingController(
-              text: isRhs ? '0' : (isDiag ? '1' : '0')));
+          _eqCtrls.add(
+            TextEditingController(text: isRhs ? '0' : (isDiag ? '1' : '0')),
+          );
         }
       }
     } else {
@@ -2366,12 +2422,11 @@ class _SciFinShellState extends State<SciFinShell> {
         final labels = [for (var i = 0; i < n; i++) 'x${i + 1}'];
         final text = switch (sol.status) {
           LinearStatus.unique => [
-              for (var i = 0; i < n; i++)
-                '${labels[i]} = ${_formatValue(sol.x![i])}',
-            ].join('\n'),
+            for (var i = 0; i < n; i++)
+              '${labels[i]} = ${_formatValue(sol.x![i])}',
+          ].join('\n'),
           LinearStatus.noSolution => 'No Solution (Inconsistent)',
-          LinearStatus.infiniteSolutions =>
-            'Infinite Solutions (Dependent)',
+          LinearStatus.infiniteSolutions => 'Infinite Solutions (Dependent)',
         };
         setState(() {
           _eqResultText = text;
@@ -2381,8 +2436,10 @@ class _SciFinShellState extends State<SciFinShell> {
             _ans = sol.x!.first;
           }
         });
-        _recordHistory('solve linear $n×$n',
-            sol.x?.map(_formatValue).join(', ') ?? text);
+        _recordHistory(
+          'solve linear $n×$n',
+          sol.x?.map(_formatValue).join(', ') ?? text,
+        );
       } else {
         final coeffs = [for (var i = 0; i < _eqCtrls.length; i++) _eqValue(i)];
         final roots = EquationEngine.polynomialRoots(coeffs);
@@ -2399,7 +2456,10 @@ class _SciFinShellState extends State<SciFinShell> {
             _ans = firstReal.first.re;
           }
         });
-        _recordHistory('solve poly deg ${_eqDegree}', text.replaceAll('\n', '; '));
+        _recordHistory(
+          'solve poly deg ${_eqDegree}',
+          text.replaceAll('\n', '; '),
+        );
       }
     } on FormatException catch (e) {
       setState(() => _errorText = e.message);
@@ -2417,8 +2477,10 @@ class _SciFinShellState extends State<SciFinShell> {
         padding: const EdgeInsets.all(2),
         child: TextField(
           controller: ctrl,
-          keyboardType:
-              const TextInputType.numberWithOptions(decimal: true, signed: true),
+          keyboardType: const TextInputType.numberWithOptions(
+            decimal: true,
+            signed: true,
+          ),
           textAlign: TextAlign.center,
         ),
       ),
@@ -2426,8 +2488,7 @@ class _SciFinShellState extends State<SciFinShell> {
   }
 
   Widget _buildEquationEditor(BuildContext context) {
-    Widget sizeChips(
-            List<int> sizes, int current, ValueChanged<int> onPick) =>
+    Widget sizeChips(List<int> sizes, int current, ValueChanged<int> onPick) =>
         Wrap(
           spacing: 4,
           runSpacing: 4,
@@ -2442,13 +2503,14 @@ class _SciFinShellState extends State<SciFinShell> {
           ],
         );
     Widget headCell(String text, {double w = 54}) => SizedBox(
-          width: w,
-          child: Center(
-            child: Text(text,
-                style: const TextStyle(
-                    fontSize: 11, fontWeight: FontWeight.w700)),
-          ),
-        );
+      width: w,
+      child: Center(
+        child: Text(
+          text,
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
     return Card(
       margin: const EdgeInsets.fromLTRB(10, 6, 10, 8),
       child: Padding(
@@ -2490,23 +2552,26 @@ class _SciFinShellState extends State<SciFinShell> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(children: [
-                      headCell('', w: 36),
-                      for (var j = 0; j < _eqN; j++)
-                        headCell('x${j + 1}'),
-                      headCell('=', w: 30),
-                    ]),
+                    Row(
+                      children: [
+                        headCell('', w: 36),
+                        for (var j = 0; j < _eqN; j++) headCell('x${j + 1}'),
+                        headCell('=', w: 30),
+                      ],
+                    ),
                     for (var i = 0; i < _eqN; i++)
-                      Row(children: [
-                        headCell('${i + 1}', w: 36),
-                        for (var j = 0; j < _eqN; j++)
-                          _eqField(_eqCtrls[i * (_eqN + 1) + j]),
-                        SizedBox(
-                          width: 30,
-                          child: const Center(child: Text('=')),
-                        ),
-                        _eqField(_eqCtrls[i * (_eqN + 1) + _eqN]),
-                      ]),
+                      Row(
+                        children: [
+                          headCell('${i + 1}', w: 36),
+                          for (var j = 0; j < _eqN; j++)
+                            _eqField(_eqCtrls[i * (_eqN + 1) + j]),
+                          SizedBox(
+                            width: 30,
+                            child: const Center(child: Text('=')),
+                          ),
+                          _eqField(_eqCtrls[i * (_eqN + 1) + _eqN]),
+                        ],
+                      ),
                   ],
                 ),
               ),
@@ -2533,14 +2598,17 @@ class _SciFinShellState extends State<SciFinShell> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [
-                      for (var k = _eqDegree; k >= 0; k--)
-                        headCell('a$k'),
-                    ]),
-                    Row(children: [
-                      for (var i = 0; i < _eqCtrls.length; i++)
-                        _eqField(_eqCtrls[i]),
-                    ]),
+                    Row(
+                      children: [
+                        for (var k = _eqDegree; k >= 0; k--) headCell('a$k'),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        for (var i = 0; i < _eqCtrls.length; i++)
+                          _eqField(_eqCtrls[i]),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -2559,8 +2627,10 @@ class _SciFinShellState extends State<SciFinShell> {
             ),
             if (_eqResultText != null) ...[
               const SizedBox(height: 8),
-              SelectableText(_eqResultText!,
-                  style: const TextStyle(fontSize: 16, height: 1.4)),
+              SelectableText(
+                _eqResultText!,
+                style: const TextStyle(fontSize: 16, height: 1.4),
+              ),
             ],
           ],
         ),
@@ -2573,8 +2643,7 @@ class _SciFinShellState extends State<SciFinShell> {
   // -------------------------------------------------------------------------
 
   Widget _buildGraphSetup(BuildContext context) {
-    Widget fnField(
-        String label, TextEditingController ctrl, Color color) {
+    Widget fnField(String label, TextEditingController ctrl, Color color) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: TextField(
@@ -2599,8 +2668,10 @@ class _SciFinShellState extends State<SciFinShell> {
           if (_traceText != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: Text('Trace: $_traceText',
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
+              child: Text(
+                'Trace: $_traceText',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
             ),
           Row(
             children: [
@@ -2616,8 +2687,7 @@ class _SciFinShellState extends State<SciFinShell> {
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.center_focus_strong),
                   label: const Text('Centre (0, 0)'),
-                  onPressed: () =>
-                      setState(() => _graphResetToken++),
+                  onPressed: () => setState(() => _graphResetToken++),
                 ),
               ),
             ],
@@ -2683,18 +2753,26 @@ class _SciFinShellState extends State<SciFinShell> {
         children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(12, 10, 12, 4),
-            child: Text('History',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            child: Text(
+              'History',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
           ),
           for (final h in entries)
             ListTile(
               dense: true,
-              title: Text(h.expression,
-                  style: const TextStyle(fontFamily: 'monospace')),
-              subtitle: Text('= ${h.result}',
-                  style: const TextStyle(fontWeight: FontWeight.w600)),
-              trailing: Text(_historyTime(h.timestamp),
-                  style: Theme.of(context).textTheme.bodySmall),
+              title: Text(
+                h.expression,
+                style: const TextStyle(fontFamily: 'monospace'),
+              ),
+              subtitle: Text(
+                '= ${h.result}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              trailing: Text(
+                _historyTime(h.timestamp),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               onTap: () => _insertHistoryEntry(context, h),
             ),
         ],
@@ -2758,8 +2836,7 @@ class _SciFinShellState extends State<SciFinShell> {
         ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text('Theme',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text('Theme', style: TextStyle(fontWeight: FontWeight.w700)),
             RadioListTile<bool>(
               title: const Text('Matte Dark'),
               value: true,
@@ -2783,8 +2860,10 @@ class _SciFinShellState extends State<SciFinShell> {
               },
             ),
             const Divider(),
-            const Text('Decimal places',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text(
+              'Decimal places',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             DropdownButton<int>(
               value: _decimals,
               isExpanded: true,
@@ -2815,8 +2894,10 @@ class _SciFinShellState extends State<SciFinShell> {
               }),
             ),
             const Divider(),
-            const Text('Default angle unit',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text(
+              'Default angle unit',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             DropdownButton<AngleUnit>(
               value: _angle,
               isExpanded: true,
@@ -2848,9 +2929,10 @@ class _SciFinShellState extends State<SciFinShell> {
                       children: [
                         for (final h in _storage.history)
                           ListTile(
-                            title: Text(h.expression,
-                                style: const TextStyle(
-                                    fontFamily: 'monospace')),
+                            title: Text(
+                              h.expression,
+                              style: const TextStyle(fontFamily: 'monospace'),
+                            ),
                             subtitle: Text('= ${h.result}'),
                             trailing: Text(_historyTime(h.timestamp)),
                             onTap: () {
@@ -2897,8 +2979,7 @@ class _SciFinShellState extends State<SciFinShell> {
           children: [
             TextField(
               controller: nameCtrl,
-              decoration:
-                  const InputDecoration(labelText: 'Scenario name'),
+              decoration: const InputDecoration(labelText: 'Scenario name'),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -2908,18 +2989,20 @@ class _SciFinShellState extends State<SciFinShell> {
                 final name = nameCtrl.text.trim().isEmpty
                     ? 'Scenario ${_storage.scenarios.length + 1}'
                     : nameCtrl.text.trim();
-                await _storage.saveScenario(SavedScenario(
-                  name: name,
-                  mode: _mode.name,
-                  data: {
-                    'expression': _expr,
-                    'angle': _angle.label,
-                    'memory': _memory,
-                    'graphF': _fCtrl.text,
-                    'graphG': _gCtrl.text,
-                  },
-                  savedAt: DateTime.now(),
-                ));
+                await _storage.saveScenario(
+                  SavedScenario(
+                    name: name,
+                    mode: _mode.name,
+                    data: {
+                      'expression': _expr,
+                      'angle': _angle.label,
+                      'memory': _memory,
+                      'graphF': _fCtrl.text,
+                      'graphG': _gCtrl.text,
+                    },
+                    savedAt: DateTime.now(),
+                  ),
+                );
                 setLocal(() {});
               },
             ),
@@ -2930,8 +3013,7 @@ class _SciFinShellState extends State<SciFinShell> {
               for (final sc in _storage.scenarios.values)
                 ListTile(
                   title: Text(sc.name),
-                  subtitle: Text(
-                      '${sc.mode} · ${sc.data['expression'] ?? ''}'),
+                  subtitle: Text('${sc.mode} · ${sc.data['expression'] ?? ''}'),
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline),
                     onPressed: () async {
@@ -2952,8 +3034,10 @@ class _SciFinShellState extends State<SciFinShell> {
                   },
                 ),
             const Divider(),
-            const Text('Import / Export JSON (local only)',
-                style: TextStyle(fontWeight: FontWeight.w700)),
+            const Text(
+              'Import / Export JSON (local only)',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               icon: const Icon(Icons.upload),
@@ -2966,9 +3050,13 @@ class _SciFinShellState extends State<SciFinShell> {
                     content: SizedBox(
                       width: 480,
                       child: SingleChildScrollView(
-                        child: SelectableText(_storage.exportJson(),
-                            style: const TextStyle(
-                                fontFamily: 'monospace', fontSize: 11)),
+                        child: SelectableText(
+                          _storage.exportJson(),
+                          style: const TextStyle(
+                            fontFamily: 'monospace',
+                            fontSize: 11,
+                          ),
+                        ),
                       ),
                     ),
                     actions: [
@@ -2985,8 +3073,7 @@ class _SciFinShellState extends State<SciFinShell> {
             TextField(
               controller: importCtrl,
               maxLines: 6,
-              decoration:
-                  const InputDecoration(labelText: 'Paste state JSON'),
+              decoration: const InputDecoration(labelText: 'Paste state JSON'),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
@@ -3000,10 +3087,13 @@ class _SciFinShellState extends State<SciFinShell> {
                   setState(() {});
                 }
                 if (pageContext.mounted) {
-                  ScaffoldMessenger.of(pageContext).showSnackBar(SnackBar(
-                      content: Text(ok
-                          ? 'Import complete'
-                          : 'Import failed: invalid JSON')));
+                  ScaffoldMessenger.of(pageContext).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        ok ? 'Import complete' : 'Import failed: invalid JSON',
+                      ),
+                    ),
+                  );
                 }
                 setLocal(() {});
               },
@@ -3053,8 +3143,10 @@ Everything computes offline on-device; nothing leaves the app.
       ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('SciFin Calc 1.0.0',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+          Text(
+            'SciFin Calc 1.0.0',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
           SizedBox(height: 8),
           Text(
             'Offline global scientific and financial calculator for '
@@ -3062,8 +3154,10 @@ Everything computes offline on-device; nothing leaves the app.
             'formatting, for Android (ARM64) and macOS (Apple Silicon).',
           ),
           SizedBox(height: 12),
-          Text('Zero-permission attestation',
-              style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(
+            'Zero-permission attestation',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
           Text(
             'This build declares zero Android permissions, makes zero '
             'network calls, uses no telemetry, and fetches no external '

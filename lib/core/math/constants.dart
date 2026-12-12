@@ -39,18 +39,8 @@ const Map<String, Map<String, double>> kLinearUnits = {
     'in': 0.0254,
     'yd': 0.9144,
   },
-  'Mass': {
-    'kg': 1,
-    'g': 0.001,
-    'lb': 0.45359237,
-    'oz': 0.028349523125,
-  },
-  'Time': {
-    's': 1,
-    'min': 60,
-    'h': 3600,
-    'day': 86400,
-  },
+  'Mass': {'kg': 1, 'g': 0.001, 'lb': 0.45359237, 'oz': 0.028349523125},
+  'Time': {'s': 1, 'min': 60, 'h': 3600, 'day': 86400},
   'Energy': {
     'J': 1,
     'kJ': 1000,
@@ -58,18 +48,8 @@ const Map<String, Map<String, double>> kLinearUnits = {
     'kcal': 4184,
     'eV': 1.602176634e-19,
   },
-  'Pressure': {
-    'Pa': 1,
-    'bar': 100000,
-    'atm': 101325,
-    'psi': 6894.757293168,
-  },
-  'Data': {
-    'B': 1,
-    'KB': 1024,
-    'MB': 1024 * 1024,
-    'GB': 1024 * 1024 * 1024,
-  },
+  'Pressure': {'Pa': 1, 'bar': 100000, 'atm': 101325, 'psi': 6894.757293168},
+  'Data': {'B': 1, 'KB': 1024, 'MB': 1024 * 1024, 'GB': 1024 * 1024 * 1024},
 };
 
 String? unitCategoryOf(String unit) {

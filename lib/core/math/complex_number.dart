@@ -19,8 +19,10 @@ class ComplexNumber {
   double get argRad => math.atan2(im == 0 ? 0.0 : im, re == 0 ? 0.0 : re);
   ComplexNumber get conjugate => ComplexNumber(re, -im);
 
-  ComplexNumber operator +(ComplexNumber o) => ComplexNumber(re + o.re, im + o.im);
-  ComplexNumber operator -(ComplexNumber o) => ComplexNumber(re - o.re, im - o.im);
+  ComplexNumber operator +(ComplexNumber o) =>
+      ComplexNumber(re + o.re, im + o.im);
+  ComplexNumber operator -(ComplexNumber o) =>
+      ComplexNumber(re - o.re, im - o.im);
   ComplexNumber operator *(ComplexNumber o) =>
       ComplexNumber(re * o.re - im * o.im, re * o.im + im * o.re);
   ComplexNumber operator /(ComplexNumber o) {
@@ -100,7 +102,8 @@ class ComplexNumber {
   /// Formats as `a + bi` / `a - bi` with calculator-style trimming.
   String toRectString() {
     String fmt(double v) {
-      if (v == v.truncateToDouble() && v.abs() < 1e15) return v.toInt().toString();
+      if (v == v.truncateToDouble() && v.abs() < 1e15)
+        return v.toInt().toString();
       var s = v.toStringAsFixed(10);
       while (s.contains('.') && s.endsWith('0')) {
         s = s.substring(0, s.length - 1);

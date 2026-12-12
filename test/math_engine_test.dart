@@ -3,13 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scifin_calc/core/math/math_engine.dart';
 
-double eval(String expr,
-        {AngleUnit angleUnit = AngleUnit.deg,
-        double ans = 0,
-        Map<String, double> memory = const {}}) =>
-    ExpressionEngine.evaluate(expr,
-        context:
-            EvalContext(angleUnit: angleUnit, ans: ans, memory: memory));
+double eval(
+  String expr, {
+  AngleUnit angleUnit = AngleUnit.deg,
+  double ans = 0,
+  Map<String, double> memory = const {},
+}) => ExpressionEngine.evaluate(
+  expr,
+  context: EvalContext(angleUnit: angleUnit, ans: ans, memory: memory),
+);
 
 void main() {
   group('M1 precedence & implicit multiplication', () {
@@ -42,17 +44,17 @@ void main() {
       expect(eval('sin(30)'), closeTo(0.5, 1e-12));
     });
     test('sin(π/6) in RAD', () {
-      expect(eval('sin(pi/6)', angleUnit: AngleUnit.rad),
-          closeTo(0.5, 1e-12));
+      expect(eval('sin(pi/6)', angleUnit: AngleUnit.rad), closeTo(0.5, 1e-12));
     });
     test('sin(100/3) in GRA (33⅓ gon = 30°)', () {
-      expect(eval('sin(100/3)', angleUnit: AngleUnit.gra),
-          closeTo(0.5, 1e-12));
+      expect(eval('sin(100/3)', angleUnit: AngleUnit.gra), closeTo(0.5, 1e-12));
     });
     test('inverse trig returns active-unit degrees', () {
       expect(eval('asin(0.5)'), closeTo(30, 1e-9));
-      expect(eval('asin(0.5)', angleUnit: AngleUnit.rad),
-          closeTo(0.5235987755982988, 1e-12));
+      expect(
+        eval('asin(0.5)', angleUnit: AngleUnit.rad),
+        closeTo(0.5235987755982988, 1e-12),
+      );
       expect(eval('acos(0.5)'), closeTo(60, 1e-9));
     });
   });
@@ -81,8 +83,7 @@ void main() {
 
   group('M5 complex arithmetic', () {
     test('(3 + 4i) * (1 - 2i) == 11 - 2i', () {
-      final z =
-          ExpressionEngine.evaluateComplex('(3 + 4i) * (1 - 2i)');
+      final z = ExpressionEngine.evaluateComplex('(3 + 4i) * (1 - 2i)');
       expect(z.re, closeTo(11, 1e-9));
       expect(z.im, closeTo(-2, 1e-9));
     });
@@ -127,10 +128,14 @@ void main() {
       expect(BaseEngine.evaluate('FF AND 0F', Radix.hex), 15);
     });
     test('invalid digits rejected per radix', () {
-      expect(() => BaseEngine.parseInteger('2', Radix.bin),
-          throwsA(isA<MathDomainException>()));
-      expect(() => BaseEngine.evaluate('9', Radix.oct),
-          throwsA(isA<MathDomainException>()));
+      expect(
+        () => BaseEngine.parseInteger('2', Radix.bin),
+        throwsA(isA<MathDomainException>()),
+      );
+      expect(
+        () => BaseEngine.evaluate('9', Radix.oct),
+        throwsA(isA<MathDomainException>()),
+      );
     });
   });
 
@@ -165,17 +170,28 @@ void main() {
     });
     test('transpose, add/sub dimension guards, singular inverse', () {
       expect(a.transpose().data[0][2], 5);
-      expect(() => a.add(Matrix.fromRows([[1]])),
-          throwsA(isA<MathDomainException>()));
+      expect(
+        () => a.add(
+          Matrix.fromRows([
+            [1],
+          ]),
+        ),
+        throwsA(isA<MathDomainException>()),
+      );
       final singular = Matrix.fromRows([
         [1, 2],
         [2, 4],
       ]);
       expect(
-          () => singular.inverse(),
-          throwsA(isA<MathDomainException>()
-              .having((e) => e.message, 'message',
-                  contains('Singular'))));
+        () => singular.inverse(),
+        throwsA(
+          isA<MathDomainException>().having(
+            (e) => e.message,
+            'message',
+            contains('Singular'),
+          ),
+        ),
+      );
       expect(singular.rank, 1);
     });
   });
@@ -230,8 +246,7 @@ void main() {
         expect(cubic[i].im, closeTo(0, 1e-6));
         expect(cubic[i].re, closeTo((i + 1).toDouble(), 1e-6));
       }
-      final quartic =
-          EquationEngine.polynomialRoots([1, -10, 35, -50, 24]);
+      final quartic = EquationEngine.polynomialRoots([1, -10, 35, -50, 24]);
       expect(quartic.length, 4);
       for (var i = 0; i < 4; i++) {
         expect(quartic[i].re, closeTo((i + 1).toDouble(), 1e-5));
@@ -251,13 +266,21 @@ void main() {
       expect(roots.first, closeTo(6, 1e-6));
     });
     test('6 − x and 36/x genuinely have no intersection', () {
-      final hits =
-          GraphEngine.intersectionsOfExpressions('6 - x', '36 / x', -15, 15);
+      final hits = GraphEngine.intersectionsOfExpressions(
+        '6 - x',
+        '36 / x',
+        -15,
+        15,
+      );
       expect(hits, isEmpty);
     });
     test('finder locates a genuine intersection', () {
-      final hits =
-          GraphEngine.intersectionsOfExpressions('x', '6 - x', -10, 10);
+      final hits = GraphEngine.intersectionsOfExpressions(
+        'x',
+        '6 - x',
+        -10,
+        10,
+      );
       expect(hits.length, 1);
       expect(hits.first.x, closeTo(3, 1e-6));
       expect(hits.first.y, closeTo(3, 1e-6));
@@ -277,24 +300,39 @@ void main() {
   group('domain and syntax edges', () {
     test('division by zero', () {
       expect(
-          () => eval('1/0'),
-          throwsA(isA<MathDomainException>()
-              .having((e) => e.message, 'message',
-                  contains('Division by zero'))));
+        () => eval('1/0'),
+        throwsA(
+          isA<MathDomainException>().having(
+            (e) => e.message,
+            'message',
+            contains('Division by zero'),
+          ),
+        ),
+      );
     });
     test('asin(|x| > 1) domain error', () {
       expect(
-          () => eval('asin(2)'),
-          throwsA(isA<MathDomainException>()
-              .having((e) => e.message, 'message',
-                  contains('asin(|x| > 1)'))));
+        () => eval('asin(2)'),
+        throwsA(
+          isA<MathDomainException>().having(
+            (e) => e.message,
+            'message',
+            contains('asin(|x| > 1)'),
+          ),
+        ),
+      );
     });
     test('tan(90°) is undefined', () {
       expect(
-          () => eval('tan(90)'),
-          throwsA(isA<MathDomainException>()
-              .having((e) => e.message, 'message',
-                  contains('Undefined: tan'))));
+        () => eval('tan(90)'),
+        throwsA(
+          isA<MathDomainException>().having(
+            (e) => e.message,
+            'message',
+            contains('Undefined: tan'),
+          ),
+        ),
+      );
     });
     test('factorial integers and Gamma half-integer', () {
       expect(eval('5!'), 120);
@@ -329,7 +367,11 @@ void main() {
         for (var i = 0; i < 9; i++)
           [
             for (var j = 0; j < 9; j++)
-              j < i ? 0.0 : (j == i ? (i + 1).toDouble() : ((i * 9 + j) % 5 - 2).toDouble()),
+              j < i
+                  ? 0.0
+                  : (j == i
+                        ? (i + 1).toDouble()
+                        : ((i * 9 + j) % 5 - 2).toDouble()),
           ],
       ]);
       expect(m.determinant(), closeTo(362880, 1e-6));
@@ -362,11 +404,15 @@ void main() {
       final m = Matrix.fromRows(rows);
       expect(m.determinant().abs(), lessThan(1e-9));
       expect(
-          () => m.inverse(),
-          throwsA(isA<MathDomainException>().having(
-              (e) => e.message, 'message',
-              allOf(contains('Singular'),
-                  contains('Ill-conditioned')))));
+        () => m.inverse(),
+        throwsA(
+          isA<MathDomainException>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('Singular'), contains('Ill-conditioned')),
+          ),
+        ),
+      );
     });
     test('rectangular 9x2 by 2x9 multiplication and transpose', () {
       final tall = Matrix.fromRows([
@@ -390,12 +436,9 @@ void main() {
 
   group('Rule of 9 linear systems (x1..x9)', () {
     List<List<double>> bidiagonal() => [
-          for (var i = 0; i < 9; i++)
-            [
-              for (var j = 0; j < 9; j++)
-                j == i ? 2.0 : (j == i - 1 ? 1.0 : 0.0),
-            ],
-        ];
+      for (var i = 0; i < 9; i++)
+        [for (var j = 0; j < 9; j++) j == i ? 2.0 : (j == i - 1 ? 1.0 : 0.0)],
+    ];
     test('9-unknown system solves exactly', () {
       final a = bidiagonal();
       final xTrue = [for (var i = 1; i <= 9; i++) i.toDouble()];
@@ -411,10 +454,11 @@ void main() {
       }
     });
     test('inconsistent 9x9 system reports No Solution', () {
-      final a = Matrix.identity(9).data.map((r) => List<double>.from(r)).toList();
+      final a = Matrix.identity(9).data
+          .map((r) => List<double>.from(r))
+          .toList();
       a[1] = List<double>.from(a[0]);
-      final sol = EquationEngine.solveLinear(
-          a, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      final sol = EquationEngine.solveLinear(a, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
       expect(sol.status, LinearStatus.noSolution);
       expect(sol.x, isNull);
     });
@@ -424,8 +468,10 @@ void main() {
         for (var i = 0; i < 10; i++)
           [for (var j = 0; j < 10; j++) i == j ? 1.0 : 0.0],
       ];
-      expect(() => EquationEngine.solveLinear(big, List.filled(10, 1.0)),
-          throwsArgumentError);
+      expect(
+        () => EquationEngine.solveLinear(big, List.filled(10, 1.0)),
+        throwsArgumentError,
+      );
       expect(a.length, 9);
     });
   });
@@ -438,7 +484,9 @@ void main() {
       expect(EquationEngine.maxResidual(coeffs, roots), lessThan(1e-9));
       for (var k = 0; k < 9; k++) {
         final expected = ComplexNumber(
-            math.cos(2 * math.pi * k / 9), math.sin(2 * math.pi * k / 9));
+          math.cos(2 * math.pi * k / 9),
+          math.sin(2 * math.pi * k / 9),
+        );
         var best = double.infinity;
         for (final r in roots) {
           best = math.min(best, (r - expected).abs);
@@ -475,8 +523,18 @@ void main() {
       }
     });
     test('sparse monomial x^9 has nine zero roots', () {
-      final roots = EquationEngine.polynomialRoots(
-          <double>[1, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+      final roots = EquationEngine.polynomialRoots(<double>[
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+      ]);
       expect(roots.length, 9);
       for (final r in roots) {
         expect(r.abs, lessThan(1e-6));
@@ -513,14 +571,12 @@ void main() {
     });
     test('asymptotes break instead of drawing verticals', () {
       final inv = GraphEngine.sampleAdaptive((x) => 1 / (x - 2), 0, 4);
+      expect(inv.any((pt) => pt.y == null && (pt.x - 2).abs() < 0.2), isTrue);
+      final tanPts = GraphEngine.sampleAdaptive((x) => math.tan(x), 0, math.pi);
       expect(
-          inv.any((pt) => pt.y == null && (pt.x - 2).abs() < 0.2), isTrue);
-      final tanPts =
-          GraphEngine.sampleAdaptive((x) => math.tan(x), 0, math.pi);
-      expect(
-          tanPts.any(
-              (pt) => pt.y == null && (pt.x - math.pi / 2).abs() < 0.05),
-          isTrue);
+        tanPts.any((pt) => pt.y == null && (pt.x - math.pi / 2).abs() < 0.05),
+        isTrue,
+      );
     });
   });
 }

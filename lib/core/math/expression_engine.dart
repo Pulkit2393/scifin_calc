@@ -237,7 +237,8 @@ class _BinaryNode extends _Node {
       final theta = right.eval(ctx);
       if (!r.isReal || !theta.isReal) {
         throw const MathDomainException(
-            'Domain Error: polar r and θ must be real');
+          'Domain Error: polar r and θ must be real',
+        );
       }
       return ComplexNumber.fromPolar(r.re, theta.re, ctx.angleUnit);
     }
@@ -337,7 +338,8 @@ ComplexNumber _factorial(ComplexNumber v) {
       final n = x.toInt();
       if (n < 0) {
         throw const MathDomainException(
-            'Domain Error: factorial of a negative integer');
+          'Domain Error: factorial of a negative integer',
+        );
       }
       var result = 1.0;
       for (var i = 2; i <= n; i++) {
@@ -393,7 +395,9 @@ ComplexNumber _gammaComplex(ComplexNumber z) {
   final zz = z - ComplexNumber.one;
   var x = ComplexNumber(_lanczos[0], 0);
   for (var i = 1; i < _lanczos.length; i++) {
-    x = x + ComplexNumber(_lanczos[i], 0) / (zz + ComplexNumber(i.toDouble(), 0));
+    x =
+        x +
+        ComplexNumber(_lanczos[i], 0) / (zz + ComplexNumber(i.toDouble(), 0));
   }
   final t = zz + const ComplexNumber(7.5, 0);
   return ComplexNumber(math.sqrt(2 * math.pi), 0) *
@@ -405,10 +409,15 @@ ComplexNumber _gammaComplex(ComplexNumber z) {
 ComplexNumber _real(double v) => ComplexNumber(v, 0);
 
 ComplexNumber _applyFunction(
-    String name, List<ComplexNumber> args, AngleUnit unit) {
+  String name,
+  List<ComplexNumber> args,
+  AngleUnit unit,
+) {
   ComplexNumber oneArg() {
     if (args.length != 1) {
-      throw MathDomainException('Syntax Error: $name expects exactly 1 argument');
+      throw MathDomainException(
+        'Syntax Error: $name expects exactly 1 argument',
+      );
     }
     return args[0];
   }
@@ -428,7 +437,8 @@ ComplexNumber _applyFunction(
       final t = unit.toRad(z.re);
       if (math.cos(t).abs() < 1e-12) {
         throw const MathDomainException(
-            'Undefined: tan(90°) at asymptote (cos(θ) = 0)');
+          'Undefined: tan(90°) at asymptote (cos(θ) = 0)',
+        );
       }
       return _real(math.tan(t));
     case 'asin':
@@ -519,18 +529,21 @@ ComplexNumber _applyFunction(
     case 'logn':
       if (args.length != 2) {
         throw const MathDomainException(
-            'Syntax Error: logn expects 2 arguments (base, value)');
+          'Syntax Error: logn expects 2 arguments (base, value)',
+        );
       }
       final base = args[0];
       final value = args[1];
       if (base.isReal && (base.re <= 0 || base.re == 1)) {
         throw const MathDomainException(
-            'Domain Error: log base must be > 0 and ≠ 1');
+          'Domain Error: log base must be > 0 and ≠ 1',
+        );
       }
       final denom = base.ln();
       if (denom.abs == 0) {
         throw const MathDomainException(
-            'Domain Error: log base must be > 0 and ≠ 1');
+          'Domain Error: log base must be > 0 and ≠ 1',
+        );
       }
       return value.ln() / denom;
     case 'sqrt':
@@ -561,9 +574,26 @@ ComplexNumber _applyFunction(
 // ---------------------------------------------------------------------------
 
 const Set<String> kFunctionNames = {
-  'sin', 'cos', 'tan', 'asin', 'acos', 'atan',
-  'sinh', 'cosh', 'tanh', 'asinh', 'acosh', 'atanh',
-  'ln', 'log10', 'logn', 'sqrt', 'cbrt', 'abs', 'exp', 'arg',
+  'sin',
+  'cos',
+  'tan',
+  'asin',
+  'acos',
+  'atan',
+  'sinh',
+  'cosh',
+  'tanh',
+  'asinh',
+  'acosh',
+  'atanh',
+  'ln',
+  'log10',
+  'logn',
+  'sqrt',
+  'cbrt',
+  'abs',
+  'exp',
+  'arg',
 };
 
 bool _isBinaryWord(String lower) =>
@@ -605,7 +635,8 @@ class _Parser {
     final node = _parseAddSub();
     if (pos != tokens.length) {
       throw MathDomainException(
-          'Syntax Error: unexpected token "${_peek!.text}"');
+        'Syntax Error: unexpected token "${_peek!.text}"',
+      );
     }
     return node;
   }
@@ -705,7 +736,8 @@ class _Parser {
       final lower = t.text.toLowerCase();
       if (_isBinaryWord(lower)) {
         throw MathDomainException(
-            'Syntax Error: unexpected operator "${t.text}"');
+          'Syntax Error: unexpected operator "${t.text}"',
+        );
       }
       if (kFunctionNames.contains(lower)) {
         pos++;
@@ -742,11 +774,13 @@ class _Parser {
     if (lower == 'logn') {
       if (args.length != 2) {
         throw MathDomainException(
-            'Syntax Error: $displayName expects 2 arguments (base, value)');
+          'Syntax Error: $displayName expects 2 arguments (base, value)',
+        );
       }
     } else if (args.length != 1) {
       throw MathDomainException(
-          'Syntax Error: $displayName expects exactly 1 argument');
+        'Syntax Error: $displayName expects exactly 1 argument',
+      );
     }
     return _FunctionNode(lower, args);
   }
@@ -784,7 +818,8 @@ class ExpressionEngine {
     final tolerance = 1e-9 * math.max(1.0, result.abs);
     if (result.im.abs() > tolerance) {
       throw MathDomainException(
-          'Complex result (${result.toRectString()}); use Complex mode');
+        'Complex result (${result.toRectString()}); use Complex mode',
+      );
     }
     // Normalize −0 to 0 for display.
     return result.re == 0 ? 0 : result.re;
@@ -797,13 +832,8 @@ class ExpressionEngine {
     AngleUnit angleUnit = AngleUnit.deg,
     double ans = 0,
     Map<String, double> memory = const <String, double>{},
-  }) =>
-      evaluate(
-        expression,
-        context: EvalContext(
-            angleUnit: angleUnit, ans: ans, memory: memory, x: x),
-      );
+  }) => evaluate(
+    expression,
+    context: EvalContext(angleUnit: angleUnit, ans: ans, memory: memory, x: x),
+  );
 }
-
-
-

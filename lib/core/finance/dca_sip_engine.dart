@@ -89,8 +89,7 @@ class DcaSipEngine {
       return switch (input.stepUpMode) {
         DcaStepUpMode.none => input.periodicInvestment,
         DcaStepUpMode.percentage =>
-          input.periodicInvestment *
-              _pow(1 + input.stepUpValue / 100, y),
+          input.periodicInvestment * _pow(1 + input.stepUpValue / 100, y),
         DcaStepUpMode.fixedAmount =>
           input.periodicInvestment + y * input.stepUpValue,
       };
@@ -119,13 +118,15 @@ class DcaSipEngine {
       };
       final isYearEnd = m % 12 == 0 || m == totalMonths;
       if (isYearEnd) {
-        schedule.add(DcaYearRow(
-          year: schedule.length + 1,
-          monthlySip: currentMonthly,
-          annualInvested: yearInvested,
-          interestEarned: balance - yearOpening - yearInvested,
-          closingBalance: balance,
-        ));
+        schedule.add(
+          DcaYearRow(
+            year: schedule.length + 1,
+            monthlySip: currentMonthly,
+            annualInvested: yearInvested,
+            interestEarned: balance - yearOpening - yearInvested,
+            closingBalance: balance,
+          ),
+        );
         yearInvested = 0;
         monthsInYear = 0;
       }

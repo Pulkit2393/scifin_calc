@@ -69,7 +69,8 @@ class GraphEngine {
         final tol = 2e-3 * (1 + ym.abs());
         final big = math.max(ya.abs(), yb.abs());
         final minAbs = math.min(ya.abs(), yb.abs());
-        suspectDiscontinuity = ya != 0 &&
+        suspectDiscontinuity =
+            ya != 0 &&
             yb != 0 &&
             ya.sign != yb.sign &&
             (ym.abs() > 2 * big ||
@@ -82,9 +83,7 @@ class GraphEngine {
         subdivide = true;
       }
       if (!subdivide || depth >= maxDepth || out.length >= maxPoints) {
-        if ((ym == null || suspectDiscontinuity) &&
-            ya != null &&
-            yb != null) {
+        if ((ym == null || suspectDiscontinuity) && ya != null && yb != null) {
           out.add((x: m, y: null));
         }
         out.add((x: b, y: yb));
@@ -114,9 +113,12 @@ class GraphEngine {
     return cleaned;
   }
 
-
   static double _bisect(
-      double Function(double) h, double a, double b, double fa) {
+    double Function(double) h,
+    double a,
+    double b,
+    double fa,
+  ) {
     var lo = a;
     var hi = b;
     var flo = fa;
@@ -236,11 +238,16 @@ class GraphEngine {
     return extrema;
   }
 
-  static double _goldenExtremum(RealFunction f, double a, double b,
-      {required bool maximize}) {
+  static double _goldenExtremum(
+    RealFunction f,
+    double a,
+    double b, {
+    required bool maximize,
+  }) {
     double g(double x) {
       final y = _tryEval(f, x);
-      if (y == null) return maximize ? double.negativeInfinity : double.infinity;
+      if (y == null)
+        return maximize ? double.negativeInfinity : double.infinity;
       return maximize ? -y : y;
     }
 
@@ -317,8 +324,10 @@ class GraphEngine {
   }
 
   /// Convenience bindings from expression strings using variable `x`.
-  static RealFunction fromExpression(String expression,
-          {AngleUnit angleUnit = AngleUnit.deg}) =>
+  static RealFunction fromExpression(
+    String expression, {
+    AngleUnit angleUnit = AngleUnit.deg,
+  }) =>
       (x) => ExpressionEngine.evaluateAt(expression, x, angleUnit: angleUnit);
 
   static List<double> rootsOfExpression(
@@ -326,8 +335,7 @@ class GraphEngine {
     double xMin,
     double xMax, {
     AngleUnit angleUnit = AngleUnit.deg,
-  }) =>
-      findRoots(fromExpression(expression, angleUnit: angleUnit), xMin, xMax);
+  }) => findRoots(fromExpression(expression, angleUnit: angleUnit), xMin, xMax);
 
   static List<({double x, double y})> intersectionsOfExpressions(
     String fExpr,
@@ -335,12 +343,10 @@ class GraphEngine {
     double xMin,
     double xMax, {
     AngleUnit angleUnit = AngleUnit.deg,
-  }) =>
-      findIntersections(
-        fromExpression(fExpr, angleUnit: angleUnit),
-        fromExpression(gExpr, angleUnit: angleUnit),
-        xMin,
-        xMax,
-      );
+  }) => findIntersections(
+    fromExpression(fExpr, angleUnit: angleUnit),
+    fromExpression(gExpr, angleUnit: angleUnit),
+    xMin,
+    xMax,
+  );
 }
-

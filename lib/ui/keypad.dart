@@ -36,7 +36,9 @@ class CalcKeyButton extends StatelessWidget {
     switch (kind) {
       case CalcKeyKind.shift:
         final active = shifted;
-        bg = active ? kShiftGold : (isDark ? const Color(0xFF2A2C33) : Colors.white);
+        bg = active
+            ? kShiftGold
+            : (isDark ? const Color(0xFF2A2C33) : Colors.white);
         fg = active ? Colors.black : kShiftGold;
         break;
       case CalcKeyKind.mode:
@@ -79,35 +81,37 @@ class CalcKeyButton extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (shiftLabel != null && kind != CalcKeyKind.shift)
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (shiftLabel != null && kind != CalcKeyKind.shift)
+                    Text(
+                      shiftLabel!,
+                      style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w600,
+                        color: (enabled ? fg : fg.withValues(alpha: 0.4))
+                            .withValues(alpha: showShift ? 1.0 : 0.55),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   Text(
-                    shiftLabel!,
+                    text,
                     style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.w600,
-                      color: (enabled ? fg : fg.withValues(alpha: 0.4))
-                          .withValues(alpha: showShift ? 1.0 : 0.55),
+                      fontSize: kind == CalcKeyKind.equals ? 22 : 15,
+                      fontWeight: FontWeight.w700,
+                      color: enabled ? fg : fg.withValues(alpha: 0.4),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                Text(
-                  text,
-                  style: TextStyle(
-                    fontSize: kind == CalcKeyKind.equals ? 22 : 15,
-                    fontWeight: FontWeight.w700,
-                    color: enabled ? fg : fg.withValues(alpha: 0.4),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                if (kind == CalcKeyKind.shift && locked)
-                  const Text('LOCK',
-                      style: TextStyle(fontSize: 8, color: kShiftGold)),
-              ],
+                  if (kind == CalcKeyKind.shift && locked)
+                    const Text(
+                      'LOCK',
+                      style: TextStyle(fontSize: 8, color: kShiftGold),
+                    ),
+                ],
               ),
             ),
           ),
@@ -140,40 +144,50 @@ class DPad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget cell(String label, String dir) => CalcKeyButton(
-          label: label,
-          shifted: false,
-          kind: CalcKeyKind.memory,
-          onPressed: () => onDirection(dir),
-        );
+      label: label,
+      shifted: false,
+      kind: CalcKeyKind.memory,
+      onPressed: () => onDirection(dir),
+    );
     return SizedBox(
       width: 168,
       height: 168,
       child: Column(
         children: [
-          Expanded(child: Row(children: [
-            const Expanded(child: SizedBox()),
-            Expanded(child: cell('▲', 'up')),
-            const Expanded(child: SizedBox()),
-          ])),
           Expanded(
-            child: Row(children: [
-              Expanded(child: cell('◀', 'left')),
-              Expanded(
-                child: CalcKeyButton(
-                  label: 'OK',
-                  shifted: false,
-                  kind: CalcKeyKind.equals,
-                  onPressed: onOk,
-                ),
-              ),
-              Expanded(child: cell('▶', 'right')),
-            ]),
+            child: Row(
+              children: [
+                const Expanded(child: SizedBox()),
+                Expanded(child: cell('▲', 'up')),
+                const Expanded(child: SizedBox()),
+              ],
+            ),
           ),
-          Expanded(child: Row(children: [
-            const Expanded(child: SizedBox()),
-            Expanded(child: cell('▼', 'down')),
-            const Expanded(child: SizedBox()),
-          ])),
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(child: cell('◀', 'left')),
+                Expanded(
+                  child: CalcKeyButton(
+                    label: 'OK',
+                    shifted: false,
+                    kind: CalcKeyKind.equals,
+                    onPressed: onOk,
+                  ),
+                ),
+                Expanded(child: cell('▶', 'right')),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Row(
+              children: [
+                const Expanded(child: SizedBox()),
+                Expanded(child: cell('▼', 'down')),
+                const Expanded(child: SizedBox()),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -21,22 +21,30 @@ class CurrencyPreset {
   final int decimals;
 }
 
-const CurrencyPreset kUsd =
-    CurrencyPreset('USD', r'$', 'US Dollar', 2);
+const CurrencyPreset kUsd = CurrencyPreset('USD', r'$', 'US Dollar', 2);
 const CurrencyPreset kEur = CurrencyPreset('EUR', '€', 'Euro', 2);
 const CurrencyPreset kGbp = CurrencyPreset('GBP', '£', 'British Pound', 2);
 const CurrencyPreset kJpy = CurrencyPreset('JPY', '¥', 'Japanese Yen', 0);
 const CurrencyPreset kInr = CurrencyPreset('INR', '₹', 'Indian Rupee', 2);
-const CurrencyPreset kAud =
-    CurrencyPreset('AUD', r'A$', 'Australian Dollar', 2);
-const CurrencyPreset kCad =
-    CurrencyPreset('CAD', r'C$', 'Canadian Dollar', 2);
-const CurrencyPreset kChf =
-    CurrencyPreset('CHF', 'CHF ', 'Swiss Franc', 2);
+const CurrencyPreset kAud = CurrencyPreset(
+  'AUD',
+  r'A$',
+  'Australian Dollar',
+  2,
+);
+const CurrencyPreset kCad = CurrencyPreset('CAD', r'C$', 'Canadian Dollar', 2);
+const CurrencyPreset kChf = CurrencyPreset('CHF', 'CHF ', 'Swiss Franc', 2);
 
 /// All selectable presets, USD first (the default).
 const List<CurrencyPreset> kCurrencyPresets = [
-  kUsd, kEur, kGbp, kJpy, kInr, kAud, kCad, kChf,
+  kUsd,
+  kEur,
+  kGbp,
+  kJpy,
+  kInr,
+  kAud,
+  kCad,
+  kChf,
 ];
 
 /// Looks up a preset by ISO-style code; unknown codes fall back to USD.
@@ -83,10 +91,8 @@ String formatGroupedAmount(
   final dot = fixed.indexOf('.');
   final intPart = dot < 0 ? fixed : fixed.substring(0, dot);
   final fracPart = dot < 0 ? '' : fixed.substring(dot);
-  final negative = value < 0 &&
-      (decimals == 0
-          ? value.abs() >= 0.5
-          : value.abs() >= 0.005);
+  final negative =
+      value < 0 && (decimals == 0 ? value.abs() >= 0.5 : value.abs() >= 0.005);
   return '${negative ? '-' : ''}${groupIntegerDigits(intPart, grouping)}$fracPart';
 }
 
@@ -96,9 +102,13 @@ String formatCurrency(
   CurrencyPreset preset, {
   GroupingMode grouping = GroupingMode.international,
 }) {
-  final grouped = formatGroupedAmount(value,
-      grouping: grouping, decimals: preset.decimals);
-  if (grouped.startsWith('-')) return '-${preset.symbol}${grouped.substring(1)}';
+  final grouped = formatGroupedAmount(
+    value,
+    grouping: grouping,
+    decimals: preset.decimals,
+  );
+  if (grouped.startsWith('-'))
+    return '-${preset.symbol}${grouped.substring(1)}';
   return '${preset.symbol}$grouped';
 }
 

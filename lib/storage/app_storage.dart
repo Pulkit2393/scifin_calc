@@ -12,26 +12,24 @@ class HistoryEntry {
     required this.timestamp,
   });
 
-  HistoryEntry.now(this.expression, this.result)
-      : timestamp = DateTime.now();
+  HistoryEntry.now(this.expression, this.result) : timestamp = DateTime.now();
 
   final String expression;
   final String result;
   final DateTime timestamp;
 
   Map<String, dynamic> toJson() => {
-        'expression': expression,
-        'result': result,
-        'timestamp': timestamp.toIso8601String(),
-      };
+    'expression': expression,
+    'result': result,
+    'timestamp': timestamp.toIso8601String(),
+  };
 
   factory HistoryEntry.fromJson(Map<String, dynamic> json) => HistoryEntry(
-        expression: json['expression'] as String? ?? '',
-        result: json['result'] as String? ?? '',
-        timestamp:
-            DateTime.tryParse(json['timestamp'] as String? ?? '') ??
-                DateTime.now(),
-      );
+    expression: json['expression'] as String? ?? '',
+    result: json['result'] as String? ?? '',
+    timestamp:
+        DateTime.tryParse(json['timestamp'] as String? ?? '') ?? DateTime.now(),
+  );
 }
 
 /// A named JSON snapshot of calculator/finance state (§1.1/§4.1).
@@ -49,21 +47,21 @@ class SavedScenario {
   final DateTime savedAt;
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'mode': mode,
-        'data': data,
-        'savedAt': savedAt.toIso8601String(),
-      };
+    'name': name,
+    'mode': mode,
+    'data': data,
+    'savedAt': savedAt.toIso8601String(),
+  };
 
   factory SavedScenario.fromJson(Map<String, dynamic> json) => SavedScenario(
-        name: json['name'] as String? ?? 'Scenario',
-        mode: json['mode'] as String? ?? 'scientific',
-        data: (json['data'] as Map?)?.cast<String, dynamic>() ??
-            const <String, dynamic>{},
-        savedAt:
-            DateTime.tryParse(json['savedAt'] as String? ?? '') ??
-                DateTime.now(),
-      );
+    name: json['name'] as String? ?? 'Scenario',
+    mode: json['mode'] as String? ?? 'scientific',
+    data:
+        (json['data'] as Map?)?.cast<String, dynamic>() ??
+        const <String, dynamic>{},
+    savedAt:
+        DateTime.tryParse(json['savedAt'] as String? ?? '') ?? DateTime.now(),
+  );
 }
 
 /// Local JSON persistence (history, scenarios, settings, memory).
@@ -78,9 +76,7 @@ class AppStorage {
   final List<HistoryEntry> history = [];
   final Map<String, SavedScenario> scenarios = {};
   final Map<String, dynamic> settings = {};
-  final Map<String, double> memory = {
-    'M1': 0, 'M2': 0, 'M3': 0, 'M4': 0,
-  };
+  final Map<String, double> memory = {'M1': 0, 'M2': 0, 'M3': 0, 'M4': 0};
 
   Future<void> init() async {
     try {
@@ -104,17 +100,20 @@ class AppStorage {
     if (h is List) {
       history
         ..clear()
-        ..addAll(h
-            .whereType<Map>()
-            .map((e) => HistoryEntry.fromJson(e.cast<String, dynamic>())));
+        ..addAll(
+          h.whereType<Map>().map(
+            (e) => HistoryEntry.fromJson(e.cast<String, dynamic>()),
+          ),
+        );
     }
     final s = json['scenarios'];
     if (s is Map) {
       scenarios.clear();
       for (final entry in s.entries) {
         if (entry.value is Map) {
-          final sc =
-              SavedScenario.fromJson(entry.value.cast<String, dynamic>());
+          final sc = SavedScenario.fromJson(
+            entry.value.cast<String, dynamic>(),
+          );
           scenarios[entry.key.toString()] = sc;
         }
       }
@@ -132,13 +131,11 @@ class AppStorage {
   }
 
   Map<String, dynamic> _snapshot() => {
-        'history': [for (final h in history) h.toJson()],
-        'scenarios': {
-          for (final e in scenarios.entries) e.key: e.value.toJson(),
-        },
-        'settings': settings,
-        'memory': memory,
-      };
+    'history': [for (final h in history) h.toJson()],
+    'scenarios': {for (final e in scenarios.entries) e.key: e.value.toJson()},
+    'settings': settings,
+    'memory': memory,
+  };
 
   Future<void> save() async {
     final file = _file;
@@ -173,7 +170,8 @@ class AppStorage {
 
   /// Exports the full local state as JSON (import/export via clipboard
   /// or the documents folder; no network involved).
-  String exportJson() => const JsonEncoder.withIndent('  ').convert(_snapshot());
+  String exportJson() =>
+      const JsonEncoder.withIndent('  ').convert(_snapshot());
 
   bool importJson(String raw) {
     try {

@@ -67,7 +67,8 @@ class RetirementEngine {
     }
     final swr = input.swrPct / 100;
     final y = input.yearsToRetirement;
-    final inflatedSpending = input.desiredAnnualSpending *
+    final inflatedSpending =
+        input.desiredAnnualSpending *
         math.pow(1 + input.inflationPct / 100, y).toDouble();
     final required = inflatedSpending / swr;
     final growth = math.pow(1 + input.expectedReturnPct / 100, y).toDouble();
@@ -75,7 +76,8 @@ class RetirementEngine {
     final r = input.expectedReturnPct / 100;
     final annuityFactor = r == 0 ? y.toDouble() : (growth - 1) / r;
     final projected =
-        input.currentSavings * growth + input.annualContribution * annuityFactor;
+        input.currentSavings * growth +
+        input.annualContribution * annuityFactor;
     return RetirementResult(
       requiredNestEgg: required,
       requiredToday: requiredToday,

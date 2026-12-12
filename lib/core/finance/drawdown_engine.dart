@@ -119,7 +119,8 @@ class DrawdownEngine {
     for (var m = 1; m <= totalMonths; m++) {
       final y = (m - 1) ~/ 12;
       final scheduled =
-          input.monthlyWithdrawal * math.pow(1 + input.annualHikePct / 100, y).toDouble();
+          input.monthlyWithdrawal *
+          math.pow(1 + input.annualHikePct / 100, y).toDouble();
       final opening = balance;
       double actual;
       double interest;
@@ -141,22 +142,26 @@ class DrawdownEngine {
       totalWithdrawn += actual;
       yearWithdrawn += actual;
       yearInterest += interest;
-      monthly.add(DrawdownMonthRow(
-        month: m,
-        year: y + 1,
-        opening: opening,
-        withdrawal: actual,
-        interestEarned: interest,
-        closing: balance,
-      ));
-      if (m % 12 == 0 || m == totalMonths) {
-        yearly.add(DrawdownYearRow(
+      monthly.add(
+        DrawdownMonthRow(
+          month: m,
           year: y + 1,
-          opening: yearOpening,
-          withdrawn: yearWithdrawn,
-          interestEarned: yearInterest,
+          opening: opening,
+          withdrawal: actual,
+          interestEarned: interest,
           closing: balance,
-        ));
+        ),
+      );
+      if (m % 12 == 0 || m == totalMonths) {
+        yearly.add(
+          DrawdownYearRow(
+            year: y + 1,
+            opening: yearOpening,
+            withdrawn: yearWithdrawn,
+            interestEarned: yearInterest,
+            closing: balance,
+          ),
+        );
         yearOpening = balance;
         yearWithdrawn = 0;
         yearInterest = 0;
@@ -166,8 +171,7 @@ class DrawdownEngine {
     return DrawdownResult(
       totalWithdrawn: totalWithdrawn,
       finalCorpus: balance,
-      totalReturnEarned:
-          totalWithdrawn + balance - input.initialCorpus,
+      totalReturnEarned: totalWithdrawn + balance - input.initialCorpus,
       depletedAtMonth: depletedAtMonth,
       monthlySchedule: monthly,
       yearlySchedule: yearly,

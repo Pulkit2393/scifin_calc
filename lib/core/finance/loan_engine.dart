@@ -34,9 +34,7 @@ class LoanInput {
   final LoanPrepaymentMode prepaymentMode;
 
   bool get hasExtraPayment =>
-      extraPerPeriod > 0 ||
-      annualExtraPayment > 0 ||
-      oneTimeExtra > 0;
+      extraPerPeriod > 0 || annualExtraPayment > 0 || oneTimeExtra > 0;
 }
 
 class LoanPeriodRow {
@@ -86,7 +84,11 @@ class LoanEngine {
   LoanEngine._();
 
   /// Standard reducing-balance payment (§3.1).
-  static double computePayment(double principal, double annualRatePct, int periods) {
+  static double computePayment(
+    double principal,
+    double annualRatePct,
+    int periods,
+  ) {
     if (principal <= 0) throw ArgumentError('principal must be > 0');
     if (periods < 1) throw ArgumentError('paymentsCount must be at least 1');
     final rm = annualRatePct / 1200;
@@ -100,8 +102,11 @@ class LoanEngine {
       throw ArgumentError('annualRatePct must be >= 0');
     }
     final rm = input.annualRatePct / 1200;
-    final basePayment =
-        computePayment(input.principal, input.annualRatePct, input.paymentsCount);
+    final basePayment = computePayment(
+      input.principal,
+      input.annualRatePct,
+      input.paymentsCount,
+    );
 
     double scheduledExtra(int period) {
       var prepay = input.extraPerPeriod;
@@ -137,20 +142,23 @@ class LoanEngine {
       final principalPaid = paidPayment - interest + prepay;
       if (principalPaid <= 0 && balance > 0) {
         throw StateError(
-            'Payment does not cover interest; loan never amortizes');
+          'Payment does not cover interest; loan never amortizes',
+        );
       }
       balance = due - paidPayment - prepay;
       if (balance.abs() < 1e-7) balance = 0;
       totalInterest += interest;
-      schedule.add(LoanPeriodRow(
-        period: period,
-        opening: opening,
-        payment: paidPayment,
-        extraPayment: prepay,
-        principal: principalPaid,
-        interest: interest,
-        closing: balance,
-      ));
+      schedule.add(
+        LoanPeriodRow(
+          period: period,
+          opening: opening,
+          payment: paidPayment,
+          extraPayment: prepay,
+          principal: principalPaid,
+          interest: interest,
+          closing: balance,
+        ),
+      );
       if (input.prepaymentMode == LoanPrepaymentMode.reduceEmi &&
           prepay > 0 &&
           balance > 0 &&
@@ -162,7 +170,11 @@ class LoanEngine {
 
     // Baseline (no extraPayment) interest for the savings comparison.
     final baseline = _baselineInterest(
-        input.principal, input.annualRatePct, input.paymentsCount, basePayment);
+      input.principal,
+      input.annualRatePct,
+      input.paymentsCount,
+      basePayment,
+    );
     return LoanResult(
       basePayment: basePayment,
       revisedPayment: payment,
@@ -175,7 +187,11 @@ class LoanEngine {
   }
 
   static double _baselineInterest(
-      double principal, double annualRatePct, int periods, double payment) {
+    double principal,
+    double annualRatePct,
+    int periods,
+    double payment,
+  ) {
     final rm = annualRatePct / 1200;
     var balance = principal;
     var total = 0.0;

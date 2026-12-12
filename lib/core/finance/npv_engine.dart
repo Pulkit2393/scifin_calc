@@ -46,15 +46,23 @@ class NpvEngine {
     }
     var pvInflows = 0.0;
     for (var t = 1; t <= annualCashFlows.length; t++) {
-      pvInflows +=
-          annualCashFlows[t - 1] / math.pow(1 + d, t).toDouble();
+      pvInflows += annualCashFlows[t - 1] / math.pow(1 + d, t).toDouble();
     }
     return NpvResult(
       npv: pvInflows - initialOutlay,
       profitabilityIndex: pvInflows / initialOutlay,
-      paybackYears: _payback(initialOutlay, annualCashFlows, discount: false, d: d),
-      discountedPaybackYears:
-          _payback(initialOutlay, annualCashFlows, discount: true, d: d),
+      paybackYears: _payback(
+        initialOutlay,
+        annualCashFlows,
+        discount: false,
+        d: d,
+      ),
+      discountedPaybackYears: _payback(
+        initialOutlay,
+        annualCashFlows,
+        discount: true,
+        d: d,
+      ),
       presentValueOfInflows: pvInflows,
     );
   }
@@ -67,8 +75,9 @@ class NpvEngine {
   }) {
     var cumulative = -outlay;
     for (var t = 1; t <= flows.length; t++) {
-      final cf =
-          discount ? flows[t - 1] / math.pow(1 + d, t).toDouble() : flows[t - 1];
+      final cf = discount
+          ? flows[t - 1] / math.pow(1 + d, t).toDouble()
+          : flows[t - 1];
       if (cumulative + cf >= 0) {
         if (cf == 0) return t.toDouble();
         final fraction = -cumulative / cf;

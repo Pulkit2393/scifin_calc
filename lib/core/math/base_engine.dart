@@ -12,11 +12,11 @@ enum Radix {
   final String label;
 
   Radix next() => switch (this) {
-        Radix.dec => Radix.bin,
-        Radix.bin => Radix.oct,
-        Radix.oct => Radix.hex,
-        Radix.hex => Radix.dec,
-      };
+    Radix.dec => Radix.bin,
+    Radix.bin => Radix.oct,
+    Radix.oct => Radix.hex,
+    Radix.hex => Radix.dec,
+  };
 }
 
 /// Signed 64-bit integer arithmetic with bitwise operations (§3.4).
@@ -27,8 +27,7 @@ class BaseEngine {
     final trimmed = text.trim();
     final value = int.tryParse(trimmed, radix: radix.value);
     if (value == null) {
-      throw MathDomainException(
-          'Invalid digit for ${radix.label}: "$text"');
+      throw MathDomainException('Invalid digit for ${radix.label}: "$text"');
     }
     return value;
   }
@@ -44,8 +43,8 @@ class BaseEngine {
 
   /// Simultaneous live conversions for all four bases (spec §2.2-D).
   static Map<Radix, String> convertAll(int value) => {
-        for (final r in Radix.values) r: formatInteger(value, r),
-      };
+    for (final r in Radix.values) r: formatInteger(value, r),
+  };
 
   static int bitAnd(int a, int b) => a & b;
   static int bitOr(int a, int b) => a | b;
@@ -101,9 +100,12 @@ List<_BaseToken> _tokenizeBase(String input, Radix radix) {
     // Prefixed literal: 0x…, 0b…, 0o…
     if (c == '0' &&
         i + 1 < s.length &&
-        (s[i + 1] == 'x' || s[i + 1] == 'X' ||
-            s[i + 1] == 'b' || s[i + 1] == 'B' ||
-            s[i + 1] == 'o' || s[i + 1] == 'O')) {
+        (s[i + 1] == 'x' ||
+            s[i + 1] == 'X' ||
+            s[i + 1] == 'b' ||
+            s[i + 1] == 'B' ||
+            s[i + 1] == 'o' ||
+            s[i + 1] == 'O')) {
       final r = switch (s[i + 1].toLowerCase()) {
         'x' => 16,
         'b' => 2,
@@ -118,8 +120,7 @@ List<_BaseToken> _tokenizeBase(String input, Radix radix) {
       if (text.isEmpty) {
         throw const MathDomainException('Syntax Error: invalid literal');
       }
-      tokens.add(
-          _BaseToken(_BaseKind.number, text, int.parse(text, radix: r)));
+      tokens.add(_BaseToken(_BaseKind.number, text, int.parse(text, radix: r)));
       continue;
     }
     // In HEX, word operators (AND/OR/XOR/NOT/SHL/SHR) must win over
@@ -149,8 +150,9 @@ List<_BaseToken> _tokenizeBase(String input, Radix radix) {
         i++;
       }
       final text = s.substring(start, i);
-      tokens.add(_BaseToken(
-          _BaseKind.number, text, int.parse(text, radix: radix.value)));
+      tokens.add(
+        _BaseToken(_BaseKind.number, text, int.parse(text, radix: radix.value)),
+      );
       continue;
     }
     if (c == '(') {
@@ -163,8 +165,15 @@ List<_BaseToken> _tokenizeBase(String input, Radix radix) {
       i++;
       continue;
     }
-    if (c == '+' || c == '-' || c == '*' || c == '/' || c == '%' ||
-        c == '&' || c == '|' || c == '^' || c == '~') {
+    if (c == '+' ||
+        c == '-' ||
+        c == '*' ||
+        c == '/' ||
+        c == '%' ||
+        c == '&' ||
+        c == '|' ||
+        c == '^' ||
+        c == '~') {
       final op = switch (c) {
         '&' => 'AND',
         '|' => 'OR',
@@ -199,8 +208,7 @@ List<_BaseToken> _tokenizeBase(String input, Radix radix) {
         tokens.add(_BaseToken(_BaseKind.op, word));
         continue;
       }
-      throw MathDomainException(
-          'Invalid digit for ${radix.label}: "$word"');
+      throw MathDomainException('Invalid digit for ${radix.label}: "$word"');
     }
     throw MathDomainException('Syntax Error: unexpected character "$c"');
   }
@@ -227,7 +235,8 @@ class _BaseParser {
     final value = _parseOr();
     if (pos != tokens.length) {
       throw MathDomainException(
-          'Syntax Error: unexpected token "${_peek!.text}"');
+        'Syntax Error: unexpected token "${_peek!.text}"',
+      );
     }
     return value;
   }

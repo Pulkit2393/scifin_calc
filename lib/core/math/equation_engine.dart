@@ -28,7 +28,8 @@ class EquationEngine {
     }
     if (n > 9) {
       throw ArgumentError(
-          'Linear system size must be within 1..9 unknowns (Rule of 9)');
+        'Linear system size must be within 1..9 unknowns (Rule of 9)',
+      );
     }
     // Augmented matrix copy.
     final m = [
@@ -113,13 +114,14 @@ class EquationEngine {
     final disc = b * b - 4 * a * c;
     if (disc >= 0) {
       final s = math.sqrt(disc);
-      final roots = [
-        ComplexNumber((-b + s) / (2 * a), 0),
-        ComplexNumber((-b - s) / (2 * a), 0),
-      ]..sort((u, v) {
-          final byRe = u.re.compareTo(v.re);
-          return byRe != 0 ? byRe : u.im.compareTo(v.im);
-        });
+      final roots =
+          [
+            ComplexNumber((-b + s) / (2 * a), 0),
+            ComplexNumber((-b - s) / (2 * a), 0),
+          ]..sort((u, v) {
+            final byRe = u.re.compareTo(v.re);
+            return byRe != 0 ? byRe : u.im.compareTo(v.im);
+          });
       return roots;
     }
     final s = math.sqrt(-disc);
@@ -169,9 +171,7 @@ class EquationEngine {
         for (var j = 0; j < degree; j++) {
           if (j == k) continue;
           final diff = roots[k] - roots[j];
-          denom = denom * (diff.abs < 1e-18
-              ? ComplexNumber(1e-18, 0)
-              : diff);
+          denom = denom * (diff.abs < 1e-18 ? ComplexNumber(1e-18, 0) : diff);
         }
         final delta = _polyEval(monic, roots[k]) / denom;
         next.add(roots[k] - delta);
@@ -197,8 +197,7 @@ class EquationEngine {
         if (step.abs < 1e-14) break;
       }
       // Keep the polished value only when it actually improves |P(z)|.
-      polished.add(
-          _polyEval(c, z).abs <= _polyEval(c, r).abs ? z : r);
+      polished.add(_polyEval(c, z).abs <= _polyEval(c, r).abs ? z : r);
     }
     polished.sort((u, v) {
       final byRe = u.re.compareTo(v.re);
@@ -209,8 +208,7 @@ class EquationEngine {
 
   /// Residual verification: max |P(root)| over [roots] for the
   /// highest-first coefficient list [coeffs] (Rule of 9 §1.3).
-  static double maxResidual(
-      List<double> coeffs, List<ComplexNumber> roots) {
+  static double maxResidual(List<double> coeffs, List<ComplexNumber> roots) {
     var worst = 0.0;
     for (final r in roots) {
       worst = math.max(worst, _polyEval(coeffs, r).abs);

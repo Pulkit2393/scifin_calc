@@ -56,8 +56,10 @@ class GraphCanvasState extends State<GraphCanvas> {
 
   void _reportTrace(double x) {
     if (widget.functions.isEmpty) return;
-    final fn = GraphEngine.fromExpression(widget.functions.first.expression,
-        angleUnit: widget.angleUnit);
+    final fn = GraphEngine.fromExpression(
+      widget.functions.first.expression,
+      angleUnit: widget.angleUnit,
+    );
     double? y;
     try {
       final v = fn(x);
@@ -73,8 +75,7 @@ class GraphCanvasState extends State<GraphCanvas> {
     final fns = [
       for (final f in widget.functions)
         (
-          GraphEngine.fromExpression(f.expression,
-              angleUnit: widget.angleUnit),
+          GraphEngine.fromExpression(f.expression, angleUnit: widget.angleUnit),
           f.color,
         ),
     ];
@@ -91,9 +92,15 @@ class GraphCanvasState extends State<GraphCanvas> {
     }
     for (var i = 0; i < fns.length; i++) {
       for (var j = i + 1; j < fns.length; j++) {
-        intersections.addAll(GraphEngine.findIntersections(
-            fns[i].$1, fns[j].$1, xMin, xMax,
-            samples: 200));
+        intersections.addAll(
+          GraphEngine.findIntersections(
+            fns[i].$1,
+            fns[j].$1,
+            xMin,
+            xMax,
+            samples: 200,
+          ),
+        );
       }
     }
 
@@ -123,7 +130,8 @@ class GraphCanvasState extends State<GraphCanvas> {
             _lastFocal = details.focalPoint;
           },
           onTapDown: (details) {
-            final x = _centerX +
+            final x =
+                _centerX +
                 (details.localPosition.dx / size.width - 0.5) * _spanX;
             setState(() => _traceX = x);
             _reportTrace(x);
@@ -133,8 +141,12 @@ class GraphCanvasState extends State<GraphCanvas> {
             painter: _GraphPainter(
               samples: [
                 for (final (fn, _) in fns)
-                  GraphEngine.sampleAdaptive(fn, xMin, xMax,
-                      initialIntervals: 72),
+                  GraphEngine.sampleAdaptive(
+                    fn,
+                    xMin,
+                    xMax,
+                    initialIntervals: 72,
+                  ),
               ],
               colors: [for (final f in widget.functions) f.color],
               roots: roots,
@@ -191,10 +203,9 @@ class _GraphPainter extends CustomPainter {
   final bool dark;
 
   Offset _toPx(double x, double y, Size size) => Offset(
-        (x - (centerX - spanX / 2)) / spanX * size.width,
-        size.height -
-            (y - (centerY - spanY / 2)) / spanY * size.height,
-      );
+    (x - (centerX - spanX / 2)) / spanX * size.width,
+    size.height - (y - (centerY - spanY / 2)) / spanY * size.height,
+  );
 
   double _niceStep(double span) {
     final raw = span / 10;
@@ -203,10 +214,10 @@ class _GraphPainter extends CustomPainter {
     final nice = normalized < 1.5
         ? 1
         : normalized < 3.5
-            ? 2
-            : normalized < 7.5
-                ? 5
-                : 10;
+        ? 2
+        : normalized < 7.5
+        ? 5
+        : 10;
     return nice * pow10.toDouble();
   }
 

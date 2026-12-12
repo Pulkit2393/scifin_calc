@@ -11,9 +11,9 @@ void main() {
     expect(find.text('SCIENTIFIC'), findsOneWidget);
     expect(find.text('DEG'), findsOneWidget);
     expect(
-        find.descendant(
-            of: find.byType(AppBar), matching: find.text('MODE')),
-        findsOneWidget);
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+      findsOneWidget,
+    );
     expect(find.byTooltip('Back to Scientific'), findsNothing);
     expect(find.text('SHIFT'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
@@ -39,8 +39,9 @@ void main() {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Select mode'), findsOneWidget);
@@ -63,8 +64,9 @@ void main() {
     expect(find.text('DCA / SIP'), findsOneWidget);
   });
 
-  testWidgets('drawer exposes Settings History Scenarios Help About',
-      (tester) async {
+  testWidgets('drawer exposes Settings History Scenarios Help About', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
@@ -80,8 +82,9 @@ void main() {
       expect(find.text(label), findsOneWidget);
     }
   });
-  testWidgets('Rule of 9: 9x9 matrix via chips, Identity preset, det',
-      (tester) async {
+  testWidgets('Rule of 9: 9x9 matrix via chips, Identity preset, det', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1400, 1800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -90,8 +93,9 @@ void main() {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Matrix'));
     await tester.pumpAndSettle();
@@ -103,7 +107,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, '9').last);
     await tester.pumpAndSettle();
-    expect(find.text('9\u00d7' '9'), findsWidgets);
+    expect(
+      find.text(
+        '9\u00d7'
+        '9',
+      ),
+      findsWidgets,
+    );
 
     // Sparse-friendly presets: Identity needs no cell typing.
     await tester.tap(find.widgetWithText(ActionChip, 'Identity (I)').last);
@@ -114,8 +124,9 @@ void main() {
     expect(find.textContaining('det(MatA) = 1'), findsWidgets);
   });
 
-  testWidgets('Rule of 9: linear x9 header and degree-9 sparse solve',
-      (tester) async {
+  testWidgets('Rule of 9: linear x9 header and degree-9 sparse solve', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1400, 1800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -124,8 +135,9 @@ void main() {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Equation'));
     await tester.pumpAndSettle();
@@ -151,13 +163,16 @@ void main() {
 
     expect(find.textContaining('x9 = 1'), findsWidgets);
   });
-  testWidgets('Finance round-trip via top bar, pill and Escape',
-      (tester) async {
+  testWidgets('Finance round-trip via top bar, pill and Escape', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
     final topBarMode = find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE'));
+      of: find.byType(AppBar),
+      matching: find.text('MODE'),
+    );
     expect(topBarMode, findsOneWidget);
     expect(find.byTooltip('Back to Scientific'), findsNothing);
 
@@ -188,13 +203,15 @@ void main() {
     expect(find.text('SCIENTIFIC'), findsOneWidget);
   });
 
-  testWidgets('Graph returns to Scientific via top-bar pill and back icon',
-      (tester) async {
+  testWidgets('Graph returns to Scientific via top-bar pill and back icon', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Graph'));
     await tester.pumpAndSettle();
@@ -225,8 +242,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('SCIENTIFIC'), findsOneWidget);
   });
-  testWidgets('narrow 360x800 portrait: Finance round-trip, no overflow',
-      (tester) async {
+  testWidgets('narrow 360x800 portrait: Finance round-trip, no overflow', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -270,13 +288,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('system back: Finance -> Scientific, drawer closes first',
-      (tester) async {
+  testWidgets('system back: Finance -> Scientific, drawer closes first', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finance'));
     await tester.pumpAndSettle();
@@ -308,13 +328,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('SCIENTIFIC'), findsOneWidget);
   });
-  testWidgets('global finance: currency pill switches, Tools TVM solves',
-      (tester) async {
+  testWidgets('global finance: currency pill switches, Tools TVM solves', (
+    tester,
+  ) async {
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finance'));
     await tester.pumpAndSettle();
@@ -343,8 +365,9 @@ void main() {
     expect(find.textContaining('¥'), findsWidgets);
   });
 
-  testWidgets('finance field typing edits live and never leaks to the LCD',
-      (tester) async {
+  testWidgets('finance field typing edits live and never leaks to the LCD', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -359,15 +382,15 @@ void main() {
     await tester.tap(find.text('7'));
     await tester.pump();
 
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finance'));
     await tester.pumpAndSettle();
     expect(find.text('FINANCE'), findsOneWidget);
 
-    final field =
-        find.widgetWithText(TextField, 'Periodic investment / month');
+    final field = find.widgetWithText(TextField, 'Periodic investment / month');
     expect(field, findsOneWidget);
     await tester.ensureVisible(field);
     await tester.pumpAndSettle();
@@ -405,8 +428,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('wide 1280x800 finance dashboard renders with no duplicate LCD',
-      (tester) async {
+  testWidgets('wide 1280x800 finance dashboard renders with no duplicate LCD', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -414,8 +438,9 @@ void main() {
 
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finance'));
     await tester.pumpAndSettle();
@@ -452,15 +477,15 @@ void main() {
 
     await tester.pumpWidget(const SciFinApp());
     await tester.pump();
-    await tester.tap(find.descendant(
-        of: find.byType(AppBar), matching: find.text('MODE')));
+    await tester.tap(
+      find.descendant(of: find.byType(AppBar), matching: find.text('MODE')),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Finance'));
     await tester.pumpAndSettle();
     expect(find.text('FINANCE'), findsOneWidget);
 
-    final field =
-        find.widgetWithText(TextField, 'Expected return (% p.a.)');
+    final field = find.widgetWithText(TextField, 'Expected return (% p.a.)');
     expect(field, findsOneWidget);
     await tester.ensureVisible(field);
     await tester.pumpAndSettle();
@@ -487,8 +512,11 @@ void main() {
     ]) {
       final handled = await tester.sendKeyEvent(key);
       await tester.pump();
-      expect(handled, isFalse,
-          reason: 'key $key consumed by shortcuts while editing');
+      expect(
+        handled,
+        isFalse,
+        reason: 'key $key consumed by shortcuts while editing',
+      );
     }
     expect(inEditable(), isTrue);
 

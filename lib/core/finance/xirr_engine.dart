@@ -40,7 +40,11 @@ class XirrEngine {
     return sum;
   }
 
-  static double _xnpvDerivative(double rate, List<CashFlow> sorted, DateTime d0) {
+  static double _xnpvDerivative(
+    double rate,
+    List<CashFlow> sorted,
+    DateTime d0,
+  ) {
     var sum = 0.0;
     for (final f in sorted) {
       final t = _yearFraction(f.date, d0);
@@ -58,7 +62,8 @@ class XirrEngine {
     final hasPositive = flows.any((f) => f.amount > 0);
     if (!hasNegative || !hasPositive) {
       throw ArgumentError(
-          'XIRR requires at least one negative and one positive cash flow');
+        'XIRR requires at least one negative and one positive cash flow',
+      );
     }
     var minDate = flows.first.date;
     var maxDate = flows.first.date;
@@ -88,9 +93,34 @@ class XirrEngine {
 
     // Bisection fallback over a logarithmic bracket scan.
     const grid = [
-      -0.9999, -0.99, -0.9, -0.75, -0.5, -0.25, -0.1, 0.0,
-      0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0,
-      3.0, 5.0, 8.0, 12.0, 20.0, 35.0, 55.0, 80.0, 100.0,
+      -0.9999,
+      -0.99,
+      -0.9,
+      -0.75,
+      -0.5,
+      -0.25,
+      -0.1,
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      12.0,
+      20.0,
+      35.0,
+      55.0,
+      80.0,
+      100.0,
     ];
     double f(double r) => xnpv(r, sorted);
     for (var i = 0; i + 1 < grid.length; i++) {
@@ -117,12 +147,15 @@ class XirrEngine {
       }
       return (lo + hi) / 2;
     }
-    throw StateError(
-        'XIRR could not converge: no sign-change bracket found');
+    throw StateError('XIRR could not converge: no sign-change bracket found');
   }
 
   static double? _newton(
-      List<CashFlow> sorted, DateTime d0, double start, double totalAbs) {
+    List<CashFlow> sorted,
+    DateTime d0,
+    double start,
+    double totalAbs,
+  ) {
     var r = start;
     for (var iter = 0; iter < 100; iter++) {
       final fr = xnpv(r, sorted);
@@ -145,9 +178,7 @@ class XirrEngine {
       r = next;
     }
     final fr = xnpv(r, sorted);
-    return fr.isFinite && fr.abs() <= 1e-6 * math.max(1.0, totalAbs)
-        ? r
-        : null;
+    return fr.isFinite && fr.abs() <= 1e-6 * math.max(1.0, totalAbs) ? r : null;
   }
 
   // -------------------------------------------------------------------------
@@ -155,8 +186,18 @@ class XirrEngine {
   // -------------------------------------------------------------------------
 
   static const Map<String, int> _months = {
-    'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
-    'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12,
+    'jan': 1,
+    'feb': 2,
+    'mar': 3,
+    'apr': 4,
+    'may': 5,
+    'jun': 6,
+    'jul': 7,
+    'aug': 8,
+    'sep': 9,
+    'oct': 10,
+    'nov': 11,
+    'dec': 12,
   };
 
   /// Parses one date token in YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY or
@@ -167,19 +208,28 @@ class XirrEngine {
     var m = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})$').firstMatch(t);
     if (m != null) {
       return DateTime(
-          int.parse(m.group(1)!), int.parse(m.group(2)!), int.parse(m.group(3)!));
+        int.parse(m.group(1)!),
+        int.parse(m.group(2)!),
+        int.parse(m.group(3)!),
+      );
     }
     // DD/MM/YYYY
     m = RegExp(r'^(\d{1,2})/(\d{1,2})/(\d{4})$').firstMatch(t);
     if (m != null) {
       return DateTime(
-          int.parse(m.group(3)!), int.parse(m.group(2)!), int.parse(m.group(1)!));
+        int.parse(m.group(3)!),
+        int.parse(m.group(2)!),
+        int.parse(m.group(1)!),
+      );
     }
     // DD-MM-YYYY
     m = RegExp(r'^(\d{1,2})-(\d{1,2})-(\d{4})$').firstMatch(t);
     if (m != null) {
       return DateTime(
-          int.parse(m.group(3)!), int.parse(m.group(2)!), int.parse(m.group(1)!));
+        int.parse(m.group(3)!),
+        int.parse(m.group(2)!),
+        int.parse(m.group(1)!),
+      );
     }
     // DD-MMM-YYYY (also DD MMM YYYY after whitespace tokenisation joins)
     m = RegExp(r'^(\d{1,2})[- ]([A-Za-z]{3,9})[- ](\d{4})$').firstMatch(t);
@@ -210,9 +260,9 @@ class XirrEngine {
   static List<CashFlow> parseClipboard(String text) {
     final flows = <CashFlow>[];
     final datePattern = RegExp(
-        r'(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}[- ]\d{1,2}[- ]\d{4}|\d{1,2}[- ][A-Za-z]{3,9}[- ]\d{4})');
-    final amountPattern =
-        RegExp(r'[+\-−]?\s*₹?\s*\(?[\d][\d,]*(?:\.\d+)?\)?');
+      r'(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}-\d{1,2}-\d{4}|\d{1,2}[- ]\d{1,2}[- ]\d{4}|\d{1,2}[- ][A-Za-z]{3,9}[- ]\d{4})',
+    );
+    final amountPattern = RegExp(r'[+\-−]?\s*₹?\s*\(?[\d][\d,]*(?:\.\d+)?\)?');
     for (final rawLine in text.split('\n')) {
       final line = rawLine.trim();
       if (line.isEmpty) continue;
@@ -223,7 +273,9 @@ class XirrEngine {
       // Amount: first numeric token outside the date span (commas in
       // thousands separators are preserved, then stripped).
       final rest =
-          line.substring(0, dateMatch.start) + ' ' + line.substring(dateMatch.end);
+          line.substring(0, dateMatch.start) +
+          ' ' +
+          line.substring(dateMatch.end);
       double? amount;
       for (final m in amountPattern.allMatches(rest)) {
         final token = m.group(0)!;
@@ -239,8 +291,8 @@ class XirrEngine {
   static CashFlow? tryParseClipboardLine(String line) {
     // Handles "05 Jan 2025    -10,000" style lines.
     final m = RegExp(
-            r'^(\d{1,2})[\s\-]([A-Za-z]{3,9})[\s\-](\d{4})\s*[\t, ]\s*([+\-]?\s*[₹]?[\d,]+(?:\.\d+)?)\)?$')
-        .firstMatch(line.trim());
+      r'^(\d{1,2})[\s\-]([A-Za-z]{3,9})[\s\-](\d{4})\s*[\t, ]\s*([+\-]?\s*[₹]?[\d,]+(?:\.\d+)?)\)?$',
+    ).firstMatch(line.trim());
     if (m == null) return null;
     final token = '${m.group(1)}-${m.group(2)}-${m.group(3)}';
     final date = tryParseDate(token);
@@ -290,15 +342,14 @@ class XirrEngine {
     required double monthlyAmount,
     required DateTime redemptionDate,
     required double currentValue,
-  }) =>
-      generateSipFlows(
-        startDate: startDate,
-        endDate: endDate,
-        dayOfMonth: dayOfMonth,
-        monthlyAmount: monthlyAmount,
-        redemptionDate: redemptionDate,
-        currentValue: currentValue,
-      );
+  }) => generateSipFlows(
+    startDate: startDate,
+    endDate: endDate,
+    dayOfMonth: dayOfMonth,
+    monthlyAmount: monthlyAmount,
+    redemptionDate: redemptionDate,
+    currentValue: currentValue,
+  );
 
   // -------------------------------------------------------------------------
   // Periodic IRR for equal-interval cash flows (spec §3.3).
@@ -331,10 +382,10 @@ class XirrEngine {
     final hasPositive = cashFlowsPerPeriod.any((f) => f > 0);
     if (!hasNegative || !hasPositive) {
       throw ArgumentError(
-          'IRR requires at least one negative and one positive cash flow');
+        'IRR requires at least one negative and one positive cash flow',
+      );
     }
-    final totalAbs =
-        cashFlowsPerPeriod.fold<double>(0, (s, f) => s + f.abs());
+    final totalAbs = cashFlowsPerPeriod.fold<double>(0, (s, f) => s + f.abs());
 
     for (final start in [guess, 0.0, 0.05, 0.25, -0.5, 0.5, 1.0]) {
       var r = start;
@@ -357,8 +408,7 @@ class XirrEngine {
         if (1 + next <= 1e-8) next = -1 + 1e-8;
         if ((next - r).abs() < 1e-12) {
           final fn = _periodicNpv(next, cashFlowsPerPeriod);
-          if (fn.isFinite &&
-              fn.abs() <= 1e-6 * math.max(1.0, totalAbs)) {
+          if (fn.isFinite && fn.abs() <= 1e-6 * math.max(1.0, totalAbs)) {
             return next;
           }
           ok = false;
@@ -375,9 +425,34 @@ class XirrEngine {
     }
 
     const grid = [
-      -0.9999, -0.99, -0.9, -0.75, -0.5, -0.25, -0.1, 0.0,
-      0.01, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0,
-      3.0, 5.0, 8.0, 12.0, 20.0, 35.0, 55.0, 80.0, 100.0,
+      -0.9999,
+      -0.99,
+      -0.9,
+      -0.75,
+      -0.5,
+      -0.25,
+      -0.1,
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      12.0,
+      20.0,
+      35.0,
+      55.0,
+      80.0,
+      100.0,
     ];
     for (var i = 0; i + 1 < grid.length; i++) {
       final a = grid[i];

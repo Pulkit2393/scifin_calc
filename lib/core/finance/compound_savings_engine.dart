@@ -103,8 +103,7 @@ class CompoundSavingsEngine {
       balance = switch (input.timing) {
         SavingsTiming.beginningOfMonth =>
           (balance + input.monthlyDeposit) * (1 + rm),
-        SavingsTiming.endOfMonth =>
-          balance * (1 + rm) + input.monthlyDeposit,
+        SavingsTiming.endOfMonth => balance * (1 + rm) + input.monthlyDeposit,
       };
     }
     final contributed = input.lumpSum + input.monthlyDeposit * months;

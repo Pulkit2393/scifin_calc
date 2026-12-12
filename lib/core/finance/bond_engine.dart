@@ -26,7 +26,11 @@ class BondEngine {
   BondEngine._();
 
   static void _validate(
-      double faceValue, double couponRatePct, double years, int perYear) {
+    double faceValue,
+    double couponRatePct,
+    double years,
+    int perYear,
+  ) {
     if (faceValue <= 0) throw ArgumentError('faceValue must be > 0');
     if (couponRatePct < 0) throw ArgumentError('couponRatePct must be >= 0');
     if (years <= 0) throw ArgumentError('yearsToMaturity must be > 0');

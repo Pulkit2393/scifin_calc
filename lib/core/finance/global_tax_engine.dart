@@ -30,7 +30,7 @@ class MarginalTaxResult {
   /// Per-bracket lines: (bracket upper limit, rate %, amount in bracket,
   /// tax from bracket).
   final List<({double upTo, double ratePct, double amount, double tax})>
-      breakdown;
+  breakdown;
 }
 
 class CapitalGainsResult {
@@ -68,7 +68,8 @@ class GlobalTaxEngine {
     }
     if (brackets.last.upTo != double.infinity) {
       throw ArgumentError(
-          'Last bracket must extend to infinity (double.infinity)');
+        'Last bracket must extend to infinity (double.infinity)',
+      );
     }
   }
 
@@ -93,16 +94,19 @@ class GlobalTaxEngine {
         final t = amount * b.ratePct / 100;
         tax += t;
         marginal = b.ratePct;
-        breakdown.add(
-            (upTo: b.upTo, ratePct: b.ratePct, amount: amount, tax: t));
+        breakdown.add((
+          upTo: b.upTo,
+          ratePct: b.ratePct,
+          amount: amount,
+          tax: t,
+        ));
       }
       lower = b.upTo;
     }
     return MarginalTaxResult(
       baseTax: tax,
       marginalRatePct: marginal,
-      effectiveRatePct:
-          taxableIncome == 0 ? 0 : tax / taxableIncome * 100,
+      effectiveRatePct: taxableIncome == 0 ? 0 : tax / taxableIncome * 100,
       breakdown: breakdown,
     );
   }

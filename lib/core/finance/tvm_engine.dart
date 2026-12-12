@@ -76,8 +76,14 @@ class TvmEngine {
   }
 
   /// Residual of the TVM equation at per-period rate [r].
-  static double _residual(double r, double n, double pv, double pmt,
-      double fv, bool begin) {
+  static double _residual(
+    double r,
+    double n,
+    double pv,
+    double pmt,
+    double fv,
+    bool begin,
+  ) {
     final b = begin ? 1.0 : 0.0;
     if (r.abs() < 1e-15) return fv + pv + pmt * n;
     final q = math.pow(1 + r, n).toDouble();
@@ -94,7 +100,8 @@ class TvmEngine {
     ];
     if (blanks.length != 1) {
       throw ArgumentError(
-          'TVM needs exactly one blank variable (got ${blanks.length})');
+        'TVM needs exactly one blank variable (got ${blanks.length})',
+      );
     }
     if (input.paymentsPerYear < 1 || input.compoundsPerYear < 1) {
       throw ArgumentError('P/Y and C/Y must be at least 1');
@@ -112,8 +119,7 @@ class TvmEngine {
     var fv = input.fv;
 
     if (target == 'I/Y') {
-      final solvedRate = _solveRate(
-          n!, pv!, pmt!, fv!, begin, py, cy);
+      final solvedRate = _solveRate(n!, pv!, pmt!, fv!, begin, py, cy);
       iy = _iyFromPeriodicRate(solvedRate, py, cy);
     } else {
       final r = _periodicRate(iy!, py, cy);
@@ -122,8 +128,9 @@ class TvmEngine {
           fv = r.abs() < 1e-15
               ? -pv! - pmt! * n!
               : -pv! * math.pow(1 + r, n!).toDouble() -
-                  pmt! * (1 + r * b) *
-                      ((math.pow(1 + r, n).toDouble() - 1) / r);
+                    pmt! *
+                        (1 + r * b) *
+                        ((math.pow(1 + r, n).toDouble() - 1) / r);
         case 'PV':
           final q = math.pow(1 + r, n!).toDouble();
           pv = r.abs() < 1e-15
@@ -149,8 +156,7 @@ class TvmEngine {
     );
   }
 
-  static double _solveN(
-      double r, double pv, double pmt, double fv, double b) {
+  static double _solveN(double r, double pv, double pmt, double fv, double b) {
     if (r.abs() < 1e-15) {
       if (pmt == 0) {
         throw ArgumentError('Cannot solve N with PMT = 0 at zero rate');
@@ -169,13 +175,40 @@ class TvmEngine {
     return math.log(q) / math.log(1 + r);
   }
 
-  static double _solveRate(double n, double pv, double pmt, double fv,
-      bool begin, int py, int cy) {
+  static double _solveRate(
+    double n,
+    double pv,
+    double pmt,
+    double fv,
+    bool begin,
+    int py,
+    int cy,
+  ) {
     double f(double r) => _residual(r, n, pv, pmt, fv, begin);
     // Bracket scan over per-period rates.
     const grid = [
-      -0.99, -0.9, -0.75, -0.5, -0.3, -0.2, -0.1, -0.05, -0.02, -0.01,
-      0.0, 0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0,
+      -0.99,
+      -0.9,
+      -0.75,
+      -0.5,
+      -0.3,
+      -0.2,
+      -0.1,
+      -0.05,
+      -0.02,
+      -0.01,
+      0.0,
+      0.001,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
     ];
     for (var i = 0; i + 1 < grid.length; i++) {
       final a = grid[i];

@@ -6,11 +6,9 @@ const int kMatrixMaxDimension = 9;
 /// Dense real matrix with 1–9 rows/columns (CALC_PRO_SPEC.md §3.5).
 class Matrix {
   Matrix.fromRows(List<List<double>> rows)
-      : rows = rows.length,
-        cols = rows.isEmpty ? 0 : rows.first.length,
-        data = [
-          for (final r in rows) List<double>.from(r),
-        ] {
+    : rows = rows.length,
+      cols = rows.isEmpty ? 0 : rows.first.length,
+      data = [for (final r in rows) List<double>.from(r)] {
     if (this.rows < 1 ||
         this.rows > kMatrixMaxDimension ||
         cols < 1 ||
@@ -25,7 +23,7 @@ class Matrix {
   }
 
   Matrix.zeros(this.rows, this.cols)
-      : data = List.generate(rows, (_) => List<double>.filled(cols, 0)) {
+    : data = List.generate(rows, (_) => List<double>.filled(cols, 0)) {
     if (rows < 1 ||
         rows > kMatrixMaxDimension ||
         cols < 1 ||
@@ -53,7 +51,8 @@ class Matrix {
   void _requireSameDims(Matrix other, String op) {
     if (rows != other.rows || cols != other.cols) {
       throw MathDomainException(
-          'Dimension Error: $op requires identical dimensions');
+        'Dimension Error: $op requires identical dimensions',
+      );
     }
   }
 
@@ -76,32 +75,35 @@ class Matrix {
   Matrix mul(Matrix other) {
     if (cols != other.rows) {
       throw const MathDomainException(
-          'Dimension Error: mul requires cols(A) == rows(B)');
+        'Dimension Error: mul requires cols(A) == rows(B)',
+      );
     }
     return Matrix.fromRows([
       for (var i = 0; i < rows; i++)
         [
           for (var j = 0; j < other.cols; j++)
-            List.generate(cols, (k) => data[i][k] * other.data[k][j])
-                .fold<double>(0, (a, b) => a + b),
+            List.generate(
+              cols,
+              (k) => data[i][k] * other.data[k][j],
+            ).fold<double>(0, (a, b) => a + b),
         ],
     ]);
   }
 
   Matrix transpose() => Matrix.fromRows([
-        for (var j = 0; j < cols; j++)
-          [for (var i = 0; i < rows; i++) data[i][j]],
-      ]);
+    for (var j = 0; j < cols; j++) [for (var i = 0; i < rows; i++) data[i][j]],
+  ]);
 
   Matrix scale(double factor) => Matrix.fromRows([
-        for (final row in data) [for (final v in row) v * factor],
-      ]);
+    for (final row in data) [for (final v in row) v * factor],
+  ]);
 
   /// Determinant via LU decomposition with partial pivoting (§3.5).
   double determinant() {
     if (rows != cols) {
       throw const MathDomainException(
-          'Dimension Error: det requires a square matrix');
+        'Dimension Error: det requires a square matrix',
+      );
     }
     final a = copy();
     var det = 1.0;
@@ -131,19 +133,18 @@ class Matrix {
   Matrix inverse() {
     if (rows != cols) {
       throw const MathDomainException(
-          'Dimension Error: inverse requires a square matrix');
+        'Dimension Error: inverse requires a square matrix',
+      );
     }
     if (determinant().abs() <= 1e-12) {
       throw const MathDomainException(
-          'Singular / Ill-conditioned Matrix Error');
+        'Singular / Ill-conditioned Matrix Error',
+      );
     }
     final n = rows;
     final aug = [
       for (var i = 0; i < n; i++)
-        [
-          ...data[i],
-          for (var j = 0; j < n; j++) i == j ? 1.0 : 0.0,
-        ],
+        [...data[i], for (var j = 0; j < n; j++) i == j ? 1.0 : 0.0],
     ];
     for (var col = 0; col < n; col++) {
       var pivot = col;
@@ -156,7 +157,8 @@ class Matrix {
       }
       if (best < 1e-12) {
         throw const MathDomainException(
-            'Singular / Ill-conditioned Matrix Error');
+          'Singular / Ill-conditioned Matrix Error',
+        );
       }
       if (pivot != col) {
         final tmp = aug[pivot];
@@ -176,16 +178,12 @@ class Matrix {
         }
       }
     }
-    return Matrix.fromRows([
-      for (var i = 0; i < n; i++) aug[i].sublist(n),
-    ]);
+    return Matrix.fromRows([for (var i = 0; i < n; i++) aug[i].sublist(n)]);
   }
 
   /// Reduced row echelon form (Gauss–Jordan with partial pivoting).
   Matrix rref() {
-    final a = [
-      for (final row in data) List<double>.from(row),
-    ];
+    final a = [for (final row in data) List<double>.from(row)];
     var pivotRow = 0;
     for (var col = 0; col < cols && pivotRow < rows; col++) {
       var pivot = pivotRow;
